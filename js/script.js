@@ -9,8 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (hamburger && mobileMenu) {
     hamburger.addEventListener('click', () => {
-      mobileMenu.classList.add('active');
-      overlay.classList.add('active');
+      mobileMenu.classList.toggle('active');
+      overlay.classList.toggle('active');
     });
 
     mobileClose.addEventListener('click', () => {
