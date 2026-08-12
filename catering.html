@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshBite - Catering & Events</title>
+    <meta name="description" content="Book FreshBite for your next event. Healthy catering for weddings, corporate events, birthday parties, and private gatherings.">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .blog-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid var(--border-color);
+            justify-content: space-between;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .blog-img-wrapper {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .blog-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .blog-card:hover .blog-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .category-tag {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: var(--primary);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .blog-content {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-title {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .blog-excerpt {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            flex: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .blog-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 16px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .read-more {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        @media (max-width: 1024px) {
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                height: auto !important;
+                min-height: 50vh;
+                padding-top: 140px !important;
+                padding-bottom: 60px !important;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem !important;
+                margin-bottom: 16px !important;
+            }
+
+            .hero p {
+                font-size: 1rem !important;
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo"><img src="assets/images/logo.svg" alt="FreshBite"
+                    style="height: 36px;"></a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="home2.html" class="nav-link">Home 2</a></li>
+                <li><a href="menu.html" class="nav-link">Menu</a></li>
+                <li><a href="find-us.html" class="nav-link">Find Us</a></li>
+                <li><a href="catering.html" class="nav-link active">Catering</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-right">
+                <div class="nav-controls">
+                    <button class="icon-btn rtl-toggle-btn" style="font-size: 0.9rem; font-weight: bold; width: auto; padding: 0 8px; border-radius: 4px;">RTL</button>
+                    <button class="icon-btn theme-toggle-btn"><i class="fa-solid fa-moon"></i></button>
+                    <a href="login.html" class="btn btn-primary">Login</a>
+                </div>
+                <button class="hamburger"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-overlay"></div>
+    <div class="mobile-menu">
+        <button class="mobile-close"><i class="fa-solid fa-xmark"></i></button>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 20px;">
+            <li><a href="index.html" class="nav-link text-dark" style="font-size: 1.2rem;">Home</a></li>
+            <li><a href="home2.html" class="nav-link" style="font-size: 1.2rem;">Home 2</a></li>
+            <li><a href="menu.html" class="nav-link" style="font-size: 1.2rem;">Menu</a></li>
+            <li><a href="find-us.html" class="nav-link" style="font-size: 1.2rem;">Find Us</a></li>
+            <li><a href="catering.html" class="nav-link active" style="font-size: 1.2rem;">Catering</a></li>
+            <li><a href="contact.html" class="nav-link" style="font-size: 1.2rem;">Contact</a></li>
+            <li><a href="login.html" class="btn btn-primary" style="text-align: center;">Login</a></li>
+        </ul>
+    </div>
+
+    <section class="hero"
+        style="height: 50vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('assets/images/bloghero.jpg') center/cover;">
+        <div class="hero-content">
+            <h1>Fresh Catering for Every Event</h1>
+            <p style="max-width: 700px; margin: 0 auto;">From corporate wellness days to outdoor weddings — bring
+                the FreshBite experience to your next gathering with our healthy catering packages.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2 class="section-heading">Our Catering Packages</h2>
+            <p class="section-subheading">Choose from our curated event packages or create a custom menu tailored to your
+                guests' dietary preferences and event theme.</p>
+            <div class="blog-grid">
+                <!-- Package 1 -->
+                <article class="blog-card">
+                    <div class="blog-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=600"
+                            alt="Wedding Catering">
+                        <span class="category-tag">Wedding</span>
+                    </div>
+                    <div class="blog-content">
+                        <h3 class="blog-title">Wedding & Engagement Catering</h3>
+                        <p class="blog-excerpt">Make your special day unforgettable with our elegant healthy food
+                            stations, smoothie bars, and beautifully plated grain bowls for up to 200 guests.</p>
+                        <div class="blog-footer">
+                            <span>From $2,500</span>
+                            <a href="contact.html" class="read-more">Book Now <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+                <!-- Package 2 -->
+                <article class="blog-card">
+                    <div class="blog-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=600"
+                            alt="Corporate Wellness">
+                        <span class="category-tag">Corporate</span>
+                    </div>
+                    <div class="blog-content">
+                        <h3 class="blog-title">Corporate Wellness Programs</h3>
+                        <p class="blog-excerpt">Boost team productivity with weekly healthy lunch deliveries,
+                            wellness day catering, and customizable meal plans for your office.</p>
+                        <div class="blog-footer">
+                            <span>From $800</span>
+                            <a href="contact.html" class="read-more">Book Now <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+                <!-- Package 3 -->
+                <article class="blog-card">
+                    <div class="blog-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&q=80&w=600"
+                            alt="Birthday Party">
+                        <span class="category-tag">Birthday</span>
+                    </div>
+                    <div class="blog-content">
+                        <h3 class="blog-title">Birthday & Private Parties</h3>
+                        <p class="blog-excerpt">Fun, colorful, and healthy — our party packages include custom
+                            smoothie stations, acai bowl bars, and fresh fruit platters for all ages.</p>
+                        <div class="blog-footer">
+                            <span>From $500</span>
+                            <a href="contact.html" class="read-more">Book Now <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+                <!-- Package 4 -->
+                <article class="blog-card">
+                    <div class="blog-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&q=80&w=600"
+                            alt="Festival Catering">
+                        <span class="category-tag">Festival</span>
+                    </div>
+                    <div class="blog-content">
+                        <h3 class="blog-title">Festival & Outdoor Events</h3>
+                        <p class="blog-excerpt">High-volume healthy food service for outdoor festivals, marathons,
+                            and community events. Quick-serve bowls and grab-and-go smoothies.</p>
+                        <div class="blog-footer">
+                            <span>Custom Quote</span>
+                            <a href="contact.html" class="read-more">Book Now <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+                <!-- Package 5 -->
+                <article class="blog-card">
+                    <div class="blog-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&q=80&w=600"
+                            alt="Fitness Events">
+                        <span class="category-tag">Fitness</span>
+                    </div>
+                    <div class="blog-content">
+                        <h3 class="blog-title">Fitness & Wellness Retreats</h3>
+                        <p class="blog-excerpt">Partner with yoga studios, gyms, and wellness retreats. We provide
+                            post-workout nutrition with protein bowls and recovery smoothies.</p>
+                        <div class="blog-footer">
+                            <span>From $600</span>
+                            <a href="contact.html" class="read-more">Book Now <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+                <!-- Package 6 -->
+                <article class="blog-card">
+                    <div class="blog-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=80&w=600"
+                            alt="School Programs">
+                        <span class="category-tag">Education</span>
+                    </div>
+                    <div class="blog-content">
+                        <h3 class="blog-title">School & Campus Programs</h3>
+                        <p class="blog-excerpt">Weekly campus visits with student-friendly pricing. Healthy alternatives
+                            that taste great and fuel young minds for better learning.</p>
+                        <div class="blog-footer">
+                            <span>From $400</span>
+                            <a href="contact.html" class="read-more">Book Now <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+    <!-- FAQ Section -->
+    <section style="background: var(--accent);">
+        <div class="container">
+            <h2 class="section-heading">Catering FAQ</h2>
+            <p class="section-subheading">Find answers to common questions about booking FreshBite for your event,
+                dietary accommodations, and our catering process.</p>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <!-- FAQ 1 -->
+                <div class="faq-item"
+                    style="background: var(--bg-card); border-radius: 12px; margin-bottom: 16px; border: 1px solid var(--border-color); overflow: hidden;">
+                    <button class="faq-question"
+                        style="width: 100%; padding: 20px 24px; text-align: left; background: transparent; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 1.1rem; font-weight: 600; color: var(--text-dark);">
+                        <span>How do I book FreshBite for my event?</span>
+                        <i class="fa-solid fa-chevron-down"
+                            style="transition: transform 0.3s ease; color: var(--primary);"></i>
+                    </button>
+                    <div class="faq-answer"
+                        style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease;">
+                        <div style="padding: 0 24px 20px 24px;">
+                            <p style="color: var(--text-light); line-height: 1.6;">Simply visit our Contact page and
+                                fill out the catering booking form, or reach us at hello@freshbite.com or call
+                                +1 (555) FRESH-BITE. We'll work with you to customize the perfect healthy menu for
+                                your event, whether it's a wedding, corporate gathering, or private party.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item"
+                    style="background: var(--bg-card); border-radius: 12px; margin-bottom: 16px; border: 1px solid var(--border-color); overflow: hidden;">
+                    <button class="faq-question"
+                        style="width: 100%; padding: 20px 24px; text-align: left; background: transparent; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 1.1rem; font-weight: 600; color: var(--text-dark);">
+                        <span>Can you accommodate dietary restrictions?</span>
+                        <i class="fa-solid fa-chevron-down"
+                            style="transition: transform 0.3s ease; color: var(--primary);"></i>
+                    </button>
+                    <div class="faq-answer"
+                        style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease;">
+                        <div style="padding: 0 24px 20px 24px;">
+                            <p style="color: var(--text-light); line-height: 1.6;">Absolutely! Our menu is designed
+                                with inclusivity in mind. We offer vegan, gluten-free, nut-free, and dairy-free options
+                                across all our packages. Let us know your guests' dietary needs and we'll create a
+                                customized menu that everyone can enjoy.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item"
+                    style="background: var(--bg-card); border-radius: 12px; margin-bottom: 16px; border: 1px solid var(--border-color); overflow: hidden;">
+                    <button class="faq-question"
+                        style="width: 100%; padding: 20px 24px; text-align: left; background: transparent; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 1.1rem; font-weight: 600; color: var(--text-dark);">
+                        <span>How far in advance should I book?</span>
+                        <i class="fa-solid fa-chevron-down"
+                            style="transition: transform 0.3s ease; color: var(--primary);"></i>
+                    </button>
+                    <div class="faq-answer"
+                        style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease;">
+                        <div style="padding: 0 24px 20px 24px;">
+                            <p style="color: var(--text-light); line-height: 1.6;">We recommend booking at least
+                                2 weeks in advance for small events and 4–6 weeks for larger gatherings like weddings
+                                or festivals. However, we do our best to accommodate last-minute requests — reach out
+                                and we'll let you know our availability!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // FAQ Toggle Functionality
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const faqItem = button.parentElement;
+                const answer = faqItem.querySelector('.faq-answer');
+                const icon = button.querySelector('i');
+                const isOpen = answer.style.maxHeight && answer.style.maxHeight !== '0px';
+
+                // Close all other FAQs
+                document.querySelectorAll('.faq-answer').forEach(item => {
+                    item.style.maxHeight = '0';
+                });
+                document.querySelectorAll('.faq-question i').forEach(i => {
+                    i.style.transform = 'rotate(0deg)';
+                });
+
+                // Toggle current FAQ
+                if (!isOpen) {
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+    </script>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4
+                        style="font-family: var(--font-heading); font-size: 1.5rem; color: var(--primary); display: flex; align-items: center; gap: 8px;">
+                        <img src="assets/images/logo.svg" alt="FreshBite" style="height: 36px;">
+                    </h4>
+                    <p>Fresh, local, healthy food on wheels. Follow us for live location updates and seasonal menus.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="menu.html">Menu</a>
+                    <a href="find-us.html">Find Us</a>
+                    <a href="catering.html">Catering</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i> TikTok</a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i> Facebook</a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i> Twitter</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Get weekly location updates and new menu alerts.</p>
+                    <div style="display: flex; gap: 8px; margin-top: 16px;">
+                        <input type="email" placeholder="Your email"
+                            style="background:#1B2631; border-color:#3E4149; color:#FFF;">
+                        <button class="btn btn-primary" style="padding: 12px;"><i
+                                class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FreshBite Healthy Food Truck. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/rtl-toggle.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

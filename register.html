@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshBite - Register</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="auth-page">
+        <div class="auth-top-controls">
+            <button class="icon-btn rtl-toggle-btn" aria-label="Toggle RTL" style="font-size: 0.9rem; font-weight: bold; width: auto; padding: 0 8px; border-radius: 4px;">RTL</button>
+            <button class="icon-btn theme-toggle-btn" aria-label="Toggle Theme" style="font-size: 0.9rem; font-weight: bold;"><i class="fa-solid fa-moon"></i></button>
+        </div>
+        <div class="auth-card">
+            <div class="auth-logo">
+                <a href="index.html" style="text-decoration: none;">
+                    <img src="assets/images/logo.svg" alt="FreshBite" style="height: 36px;">
+                </a>
+            </div>
+            <div class="auth-header" style="text-align: center; margin-bottom: 32px;">
+                <h4 style="font-size: 2rem; color: var(--text-dark);">Join FreshBite</h4>
+                <p style="color: var(--text-light); margin-top: 8px;">Create your account</p>
+            </div>
+
+            <form id="register-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <div style="position: relative;">
+                        <i class="fa-regular fa-user"
+                            style="position: absolute; left: 16px; top: 16px; color: var(--text-light);"></i>
+                        <input type="text" placeholder="Your Name" required style="padding-left: 44px;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <div style="position: relative;">
+                        <i class="fa-regular fa-envelope"
+                            style="position: absolute; left: 16px; top: 16px; color: var(--text-light);"></i>
+                        <input type="email" placeholder="Email" required style="padding-left: 44px;">
+                    </div>
+                </div>
+                <div class="form-group"><label>Password</label>
+                    <div style="position: relative;">
+                        <i class="fa-solid fa-lock"
+                            style="position: absolute; left: 16px; top: 16px; color: var(--text-light);"></i>
+                        <input id="register-password" type="password" placeholder="Password" required style="padding-left: 44px; padding-right: 44px;">
+                        <i class="fa-regular fa-eye toggle-password-btn" data-target="register-password"
+                            style="position: absolute; right: 16px; top: 16px; color: var(--text-light); cursor: pointer;"></i>
+                    </div>
+                </div>
+                <div class="form-group"><label>Confirm Password</label>
+                    <div style="position: relative;">
+                        <i class="fa-solid fa-lock"
+                            style="position: absolute; left: 16px; top: 16px; color: var(--text-light);"></i>
+                        <input id="register-confirm-password" type="password" placeholder="Repeat Password" required style="padding-left: 44px; padding-right: 44px;">
+                        <i class="fa-regular fa-eye toggle-password-btn" data-target="register-confirm-password"
+                            style="position: absolute; right: 16px; top: 16px; color: var(--text-light); cursor: pointer;"></i>
+                    </div>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">I accept the Terms & Conditions</label>
+                </div>
+                <button type="submit" id="register-btn" class="btn btn-primary btn-full">Register</button>
+            </form>
+            <div class="auth-divider">OR</div>
+            <button class="social-btn btn-google">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"
+                    style="width: 18px;">
+                Continue with Google
+            </button>
+            <button class="social-btn btn-apple">
+                <i class="fa-brands fa-apple" style="font-size: 20px;"></i>
+                Continue with Apple
+            </button>
+            <div class="auth-links">Already have an account? <a href="login.html">Login</a></div>
+        </div>
+    </div>
+    <script src="js/rtl-toggle.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

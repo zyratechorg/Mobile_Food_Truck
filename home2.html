@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshBite - Our Menu</title>
+    <meta name="description"
+        content="Explore the full FreshBite menu — power bowls, fresh smoothies, green wraps, acai bowls, and seasonal specials made with organic ingredients.">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hero-2 {
+            display: flex;
+            align-items: center;
+            height: 100vh;
+            padding-top: 80px;
+            background: var(--bg-color);
+        }
+
+        .hero-2-text {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .hero-2-image {
+            flex: 1;
+            height: 100%;
+            position: relative;
+        }
+
+        .hero-2-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .typing-container {
+            font-size: 3.5rem;
+            font-family: var(--font-heading);
+            margin-bottom: 24px;
+            border-right: 4px solid var(--primary);
+            width: fit-content;
+            white-space: nowrap;
+            overflow: hidden;
+            animation: typing 3s steps(30, end), blink-caret .75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from {
+                width: 0
+            }
+
+            to {
+                width: 100%
+            }
+        }
+
+        @keyframes blink-caret {
+
+            from,
+            to {
+                border-color: transparent
+            }
+
+            50% {
+                border-color: var(--primary);
+            }
+        }
+
+
+
+        @media (max-width: 768px) {
+            .hero-2 {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .hero-2-image {
+                height: 400px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo"><img src="assets/images/logo.svg" alt="FreshBite"
+                    style="height: 36px;"></a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="home2.html" class="nav-link active">Home 2</a></li>
+                <li><a href="menu.html" class="nav-link">Menu</a></li>
+                <li><a href="find-us.html" class="nav-link">Find Us</a></li>
+                <li><a href="catering.html" class="nav-link">Catering</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-right">
+                <div class="nav-controls">
+                    <button class="icon-btn rtl-toggle-btn" style="font-size: 0.9rem; font-weight: bold; width: auto; padding: 0 8px; border-radius: 4px;">RTL</button>
+                    <button class="icon-btn theme-toggle-btn"><i class="fa-solid fa-moon"></i></button>
+                    <a href="login.html" class="btn btn-primary">Login</a>
+                </div>
+                <button class="hamburger"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-overlay"></div>
+    <div class="mobile-menu">
+        <button class="mobile-close"><i class="fa-solid fa-xmark"></i></button>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 20px;">
+            <li><a href="index.html" class="nav-link text-dark" style="font-size: 1.2rem;">Home</a></li>
+            <li><a href="home2.html" class="nav-link active" style="font-size: 1.2rem;">Home 2</a></li>
+            <li><a href="menu.html" class="nav-link" style="font-size: 1.2rem;">Menu</a></li>
+            <li><a href="find-us.html" class="nav-link" style="font-size: 1.2rem;">Find Us</a></li>
+            <li><a href="catering.html" class="nav-link" style="font-size: 1.2rem;">Catering</a></li>
+            <li><a href="contact.html" class="nav-link" style="font-size: 1.2rem;">Contact</a></li>
+            <li><a href="login.html" class="btn btn-primary" style="text-align: center;">Login</a></li>
+        </ul>
+    </div>
+
+    <section class="home2-hero-section"
+        style="display: flex; align-items: center; background: var(--bg-color); padding: 120px 0 60px; box-sizing: border-box;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center;">
+                <!-- Left Content -->
+                <div
+                    style="animation: slideUp 1s ease-out 0.3s both; display: flex; flex-direction: column; align-items: flex-start; text-align: left;">
+                    <div
+                        style="display: inline-block; background: var(--primary); color: #FFF; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 20px;">
+                        🍔 Premium Mobile Eats</div>
+                    <h1
+                        style="font-size: 4rem; font-family: var(--font-heading); color: var(--text-dark); line-height: 1.2; margin-bottom: 20px;">
+                        Gourmet Flavor,<br><span style="color: var(--primary);">Delivered On Wheels</span></h1>
+                    <p
+                        style="font-size: 1.2rem; color: var(--text-light); margin-bottom: 28px; line-height: 1.6; max-width: 600px;">
+                        Savor our popular street food classics and fresh ingredients seared to perfection. Catch our
+                        truck daily or book us for your next corporate event.</p>
+                    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                        <a href="menu.html" class="btn btn-primary" style="padding: 14px 28px;">See Full Menu</a>
+                        <a href="catering.html" class="btn btn-outline" style="padding: 14px 28px;">Book Catering</a>
+                    </div>
+                </div>
+
+                <!-- Right Image -->
+                <div style="position: relative; animation: slideUp 1s ease-out 0.5s both;">
+                    <div
+                        style="position: relative; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.15); max-height: 480px;">
+                        <img class="home2-hero-img"
+                            src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=1200"
+                            alt="Gourmet Burger" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                        <!-- Overlay Badge -->
+                        <div
+                            style="position: absolute; bottom: 20px; left: 20px; background: rgba(255,255,255,0.95); padding: 16px 20px; border-radius: 12px; backdrop-filter: blur(10px);">
+                            <p style="font-weight: 600; color: #1A1D23; margin-bottom: 4px; font-size: 0.95rem;">🔥 Most
+                                Popular</p>
+                            <p style="font-size: 0.85rem; color: #6B7280;">Classic Smash Burger @ Downtown</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            .home2-hero-section {
+                min-height: 80vh;
+                overflow: hidden;
+            }
+
+            .home2-hero-img {
+                height: 450px;
+                width: 100%;
+                object-fit: cover;
+            }
+
+            @media (min-width: 769px) and (max-width: 1024px) {
+                .home2-hero-section {
+                    min-height: 700px !important;
+                }
+
+                .home2-hero-img {
+                    height: 380px !important;
+                }
+            }
+
+            @media (max-width: 968px) {
+                .home2-hero-section {
+                    min-height: auto;
+                    padding-top: 100px !important;
+                    padding-bottom: 40px !important;
+                }
+
+                .home2-hero-section>div>div {
+                    grid-template-columns: 1fr !important;
+                    text-align: left;
+                    gap: 30px;
+                }
+
+                .home2-hero-section>div>div>div:first-child {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    text-align: left;
+                }
+
+                .home2-hero-section>div>div>div:first-child h1 {
+                    font-size: 2.5rem !important;
+                }
+
+                .home2-hero-section>div>div>div:first-child div[style*="display: flex"] {
+                    flex-direction: column;
+                    align-items: stretch;
+                    width: 100%;
+                    gap: 12px !important;
+                }
+
+                .home2-hero-section>div>div>div:first-child div[style*="display: flex"] a {
+                    width: 100%;
+                    text-align: center;
+                    box-sizing: border-box;
+                }
+
+                .home2-hero-section>div>div>div:last-child {
+                    order: -1;
+                }
+
+                .home2-hero-img {
+                    height: 320px !important;
+                }
+            }
+        </style>
+    </section>
+    <!-- Full Menu Items -->
+    <section>
+        <div class="container">
+            <h2 class="section-heading">Our Full Menu</h2>
+            <p class="section-subheading">Every dish is made fresh to order with premium, high-quality ingredients.
+                Fuel your day with vibrant, unforgettable flavors.</p>
+            <div class="card-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=600"
+                        alt="Smash Burger"
+                        style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                    <h3 style="text-align: center; margin-bottom: 8px;">Classic Smash Burger</h3>
+                    <p
+                        style="margin: 8px 0; font-weight: 600; color: var(--primary); text-align: center; font-size: 1.1rem;">
+                        $12.99</p>
+                    <p style="text-align: center; color: var(--text-light);">Juicy smash beef patty, double cheddar,
+                        pickles, onions, and signature burger sauce on toasted brioche.</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&q=80&w=600"
+                        alt="Spicy Tacos"
+                        style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                    <h3 style="text-align: center; margin-bottom: 8px;">Spicy Carnitas Tacos</h3>
+                    <p
+                        style="margin: 8px 0; font-weight: 600; color: var(--primary); text-align: center; font-size: 1.1rem;">
+                        $11.49</p>
+                    <p style="text-align: center; color: var(--text-light);">Three corn tortillas filled with
+                        slow-braised pork carnitas, diced onions, cilantro, and fresh green salsa.</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=600"
+                        alt="Buddha Bowl"
+                        style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                    <h3 style="text-align: center; margin-bottom: 8px;">Wholesome Buddha Bowl</h3>
+                    <p
+                        style="margin: 8px 0; font-weight: 600; color: var(--primary); text-align: center; font-size: 1.1rem;">
+                        $13.99</p>
+                    <p style="text-align: center; color: var(--text-light);">Roasted sweet potato, spiced chickpeas,
+                        fresh avocado, quinoa, and tahini dressing on leafy greens.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Booking & Event Availability Widget (Completely Unique Section) -->
+    <section id="event-booking-widget" class="responsive-widget-section"
+        style="background: linear-gradient(135deg, var(--secondary) 0%, #2c3e50 100%); color: #FFF; padding: 80px 0; overflow: hidden; width: 100%; box-sizing: border-box;">
+        <div class="container" style="box-sizing: border-box; overflow: hidden; width: 100%;">
+            <div class="booking-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; width: 100%; box-sizing: border-box;">
+                <div style="box-sizing: border-box;">
+                    <h2 class="booking-title"
+                        style="font-size: 2.8rem; color: #FFF; margin-bottom: 20px; font-family: var(--font-heading); text-align: left; line-height: 1.2;">
+                        Plan Your Next Event With Us</h2>
+                    <p style="color: #bdc3c7; font-size: 1.15rem; line-height: 1.7; margin-bottom: 30px;">
+                        Need hot gourmet food served fresh from our mobile kitchen? Check out our quick estimator tool
+                        on the right to submit your event request instantly.
+                    </p>
+                    <div style="display: flex; flex-direction: column; gap: 16px;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span
+                                style="background: rgba(46, 204, 113, 0.2); color: var(--primary); padding: 8px 12px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;"><i
+                                    class="fa-solid fa-check"></i></span>
+                            <span style="color: #FFF; font-weight: 500;">Custom menus designed for your corporate
+                                needs</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span
+                                style="background: rgba(46, 204, 113, 0.2); color: var(--primary); padding: 8px 12px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;"><i
+                                    class="fa-solid fa-check"></i></span>
+                            <span style="color: #FFF; font-weight: 500;">Professional staff serving 50 to 500+ guests
+                                smoothly</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span
+                                style="background: rgba(46, 204, 113, 0.2); color: var(--primary); padding: 8px 12px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;"><i
+                                    class="fa-solid fa-check"></i></span>
+                            <span style="color: #FFF; font-weight: 500;">Fully certified, self-powered mobile kitchen
+                                units</span>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    style="background: #FFF; color: var(--text-dark); padding: 32px; border-radius: 20px; box-shadow: var(--shadow-lg); box-sizing: border-box; width: 100%; max-width: 100%;">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 20px; text-align: center; color: var(--secondary);">
+                        Quick Event Estimator</h3>
+                    <form style="display: flex; flex-direction: column; gap: 16px; width: 100%; box-sizing: border-box;"
+                        onsubmit="event.preventDefault(); alert('Booking request sent successfully!');">
+                        <div>
+                            <label
+                                style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; text-align: left;">Estimated
+                                Guest Count</label>
+                            <select
+                                style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; background: #fff; box-sizing: border-box;">
+                                <option>50 - 100 Guests</option>
+                                <option>100 - 250 Guests</option>
+                                <option>250+ Guests</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label
+                                style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; text-align: left;">Select
+                                Your Menu Style</label>
+                            <select
+                                style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; background: #fff; box-sizing: border-box;">
+                                <option>Burgers & loaded fries classics</option>
+                                <option>Street taco fiesta bar</option>
+                                <option>Wholesome bowls & smoothies</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary"
+                            style="width: 100%; padding: 14px; font-size: 1rem; margin-top: 10px;">Estimate & Check
+                            Date</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="featured">
+        <div class="container">
+            <h2 class="section-heading">Chef's Picks</h2>
+            <p class="section-subheading">Hand-selected seasonal specials crafted by our head chef using the freshest
+                ingredients and bold flavors.</p>
+            <div class="truck-grid">
+                <div class="truck-card-v2">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=400"
+                        alt="Ribs & Fries" style="width:100%; height:180px; object-fit:cover;">
+                    <div style="padding: 20px; text-align: center;">
+                        <h3>Smoked BBQ Rib Basket</h3>
+                        <p>Slow-smoked baby back ribs, honey-bbq glaze, served with seasoned curly fries.</p>
+                    </div>
+                </div>
+                <div class="truck-card-v2">
+                    <img src="https://images.unsplash.com/photo-1607532941433-304659e8198a?auto=format&fit=crop&q=80&w=400"
+                        alt="Tropical Smoothie" style="width:100%; height:180px; object-fit:cover;">
+                    <div style="padding: 20px; text-align: center;">
+                        <h3>Tropical Bliss Smoothie</h3>
+                        <p>Mango, passionfruit, and turmeric blended with oat milk.</p>
+                    </div>
+                </div>
+                <div class="truck-card-v2">
+                    <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&q=80&w=400"
+                        alt="Churros" style="width:100%; height:180px; object-fit:cover;">
+                    <div style="padding: 20px; text-align: center;">
+                        <h3>Churros Locos</h3>
+                        <p>Crispy golden churros dusted in cinnamon sugar, served with chocolate dipping sauce.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Loyalty Rewards Section -->
+    <section class="responsive-widget-section" style="background: #111827; color: #FFF; padding: 80px 0; overflow: hidden; width: 100%; box-sizing: border-box;">
+        <div class="container" style="box-sizing: border-box; overflow: hidden; width: 100%;">
+            <div class="booking-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; width: 100%; box-sizing: border-box;">
+                <div
+                    style="position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 15px 30px rgba(0,0,0,0.4); box-sizing: border-box; width: 100%;">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80&w=800"
+                        alt="Payment & Rewards" style="width: 100%; height: 350px; object-fit: cover; display: block;">
+                    <div
+                        style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(rgba(17,24,39,0.2), rgba(17,24,39,0.95)); display: flex; align-items: flex-end; padding: 30px; box-sizing: border-box;">
+                        <h3 style="color: #FFF; font-size: 1.8rem; margin: 0; font-family: var(--font-heading);">
+                            FreshBite Rewards Club</h3>
+                    </div>
+                </div>
+                <div style="box-sizing: border-box;">
+                    <h2 class="booking-title"
+                        style="font-size: 2.8rem; color: #FFF; margin-bottom: 20px; font-family: var(--font-heading); text-align: left; line-height: 1.2;">
+                        Eat Free Burgers & Tacos!</h2>
+                    <p style="color: #9CA3AF; font-size: 1.1rem; line-height: 1.7; margin-bottom: 30px;">
+                        Sign up for our free loyalty rewards program! Earn 10 points for every dollar spent at our
+                        trucks. Redeem accumulated points for free burgers, loaded fries, side sauces, or custom drinks.
+                    </p>
+                    <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap; box-sizing: border-box;">
+                        <a href="register.html" class="btn btn-primary" style="padding: 14px 28px; box-sizing: border-box;">Register Account
+                            Now</a>
+                        <span style="color: var(--primary); font-weight: 600;"><i class="fa-solid fa-gift"
+                                style="margin-right: 8px;"></i> Instant 100 Points Sign-up Bonus</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4
+                        style="font-family: var(--font-heading); font-size: 1.5rem; color: var(--primary); display: flex; align-items: center; gap: 8px;">
+                        <img src="assets/images/logo.svg" alt="FreshBite" style="height: 36px;">
+                    </h4>
+                    <p>Fresh, local, healthy food on wheels. Follow us for live location updates and seasonal menus.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="menu.html">Menu</a>
+                    <a href="find-us.html">Find Us</a>
+                    <a href="catering.html">Catering</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i> TikTok</a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i> Facebook</a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i> Twitter</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Get weekly location updates and new menu alerts.</p>
+                    <div style="display: flex; gap: 8px; margin-top: 16px;">
+                        <input type="email" placeholder="Your email"
+                            style="background:#1B2631; border-color:#3E4149; color:#FFF;">
+                        <button class="btn btn-primary" style="padding: 12px;"><i
+                                class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FreshBite Healthy Food Truck. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/rtl-toggle.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshBite - Full Menu</title>
+    <meta name="description"
+        content="Explore the full FreshBite menu. Filter through our power bowls, healthy smoothies, green wraps, and seasonal wellness specials.">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .menu-filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-dark);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary);
+            color: #FFF;
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(46, 204, 113, 0.2);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            min-height: 700px;
+        }
+
+        .menu-card {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .menu-card.visible {
+            display: flex;
+        }
+
+        .menu-tag {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-sm);
+        }
+
+        [data-theme="dark"] .menu-tag {
+            background: rgba(27, 38, 49, 0.9);
+        }
+
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-top: 48px;
+        }
+
+        .page-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .page-btn.active,
+        .page-btn:hover {
+            background: var(--primary);
+            color: #FFF;
+            border-color: var(--primary);
+        }
+
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 1024px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.2rem !important;
+                padding: 0 10px;
+                word-wrap: break-word;
+            }
+            .hero p {
+                font-size: 1rem !important;
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo"><img src="assets/images/logo.svg" alt="FreshBite"
+                    style="height: 36px;"></a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="home2.html" class="nav-link">Home 2</a></li>
+                <li><a href="menu.html" class="nav-link active">Menu</a></li>
+                <li><a href="find-us.html" class="nav-link">Find Us</a></li>
+                <li><a href="catering.html" class="nav-link">Catering</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-right">
+                <div class="nav-controls">
+                    <button class="icon-btn rtl-toggle-btn" style="font-size: 0.9rem; font-weight: bold; width: auto; padding: 0 8px; border-radius: 4px;">RTL</button>
+                    <button class="icon-btn theme-toggle-btn"><i class="fa-solid fa-moon"></i></button>
+                    <a href="login.html" class="btn btn-primary">Login</a>
+                </div>
+                <button class="hamburger"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-overlay"></div>
+    <div class="mobile-menu">
+        <button class="mobile-close"><i class="fa-solid fa-xmark"></i></button>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 20px;">
+            <li><a href="index.html" class="nav-link text-dark" style="font-size: 1.2rem;">Home</a></li>
+            <li><a href="home2.html" class="nav-link" style="font-size: 1.2rem;">Home 2</a></li>
+            <li><a href="menu.html" class="nav-link active" style="font-size: 1.2rem;">Menu</a></li>
+            <li><a href="find-us.html" class="nav-link" style="font-size: 1.2rem;">Find Us</a></li>
+            <li><a href="catering.html" class="nav-link" style="font-size: 1.2rem;">Catering</a></li>
+            <li><a href="contact.html" class="nav-link" style="font-size: 1.2rem;">Contact</a></li>
+            <li><a href="login.html" class="btn btn-primary" style="text-align: center;">Login</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero"
+        style="height: 40vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=1600') center/cover;">
+        <div class="hero-content">
+            <h1>Our Wholesome Menu</h1>
+            <p>100% Organic, fresh, and chef-crafted food options</p>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section>
+        <div class="container">
+            <!-- Filter buttons -->
+            <div class="menu-filter-container">
+                <button class="filter-btn active" data-filter="all">All Items</button>
+                <button class="filter-btn" data-filter="burgers">Burgers</button>
+                <button class="filter-btn" data-filter="tacos">Tacos</button>
+                <button class="filter-btn" data-filter="bowls">Bowls</button>
+                <button class="filter-btn" data-filter="smoothies">Smoothies</button>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="menu-grid" id="menu-items-grid">
+                <!-- Page 1 Items -->
+                <!-- Item 1 -->
+                <div class="card menu-card visible" data-category="burgers">
+                    <div style="position: relative; width: 100%;">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=600"
+                            alt="Smash Burger"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                        <span class="menu-tag">Best Seller</span>
+                    </div>
+                    <h3>Classic Smash Burger</h3>
+                    <p style="margin: 8px 0; font-weight: 600; color: var(--primary); font-size: 1.1rem;">$12.99</p>
+                    <p>Sizzling beef patty, double American cheddar, pickles, onions, and signature burger sauce on
+                        toasted brioche.</p>
+                </div>
+                <!-- Item 2 -->
+                <div class="card menu-card visible" data-category="tacos">
+                    <div style="position: relative; width: 100%;">
+                        <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&q=80&w=600"
+                            alt="Street Tacos"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                        <span class="menu-tag">Spicy</span>
+                    </div>
+                    <h3>Spicy Carnitas Tacos</h3>
+                    <p style="margin: 8px 0; font-weight: 600; color: var(--primary); font-size: 1.1rem;">$11.49</p>
+                    <p>Slow-braised pork carnitas on corn tortillas topped with fresh cilantro, diced onions, and green
+                        salsa.</p>
+                </div>
+                <!-- Item 3 -->
+                <div class="card menu-card visible" data-category="smoothies">
+                    <div style="position: relative; width: 100%;">
+                        <img src="assets/images/greenglow.jfif" alt="Green Smoothie"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                        <span class="menu-tag">Detox</span>
+                    </div>
+                    <h3>Green Glow Smoothie</h3>
+                    <p style="margin: 8px 0; font-weight: 600; color: var(--primary); font-size: 1.1rem;">$8.99</p>
+                    <p>Spinach, kale, mango, banana, and chia seeds blended with fresh coconut water.</p>
+                </div>
+                <!-- Item 4 -->
+                <div class="card menu-card visible" data-category="burgers">
+                    <div style="position: relative; width: 100%;">
+                        <img src="https://images.unsplash.com/photo-1525059696034-4967a8e1dca2?auto=format&fit=crop&q=80&w=600"
+                            alt="Bacon Burger"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                        <span class="menu-tag">Smoky</span>
+                    </div>
+                    <h3>BBQ Bacon Burger</h3>
+                    <p style="margin: 8px 0; font-weight: 600; color: var(--primary); font-size: 1.1rem;">$14.49</p>
+                    <p>Seared beef patty, crispy maple bacon, melted cheddar, crispy onion rings, and smoky BBQ sauce.
+                    </p>
+                </div>
+                <!-- Item 5 -->
+                <div class="card menu-card visible" data-category="bowls">
+                    <div style="position: relative; width: 100%;">
+                        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&q=80&w=600"
+                            alt="Quinoa Salad Bowl"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                        <span class="menu-tag">Superfood</span>
+                    </div>
+                    <h3>Harvest Quinoa Bowl</h3>
+                    <p style="margin: 8px 0; font-weight: 600; color: var(--primary); font-size: 1.1rem;">$12.99</p>
+                    <p>Tri-color quinoa, roasted butternut squash, apples, walnuts, kale, and apple cider vinaigrette.
+                    </p>
+                </div>
+                <!-- Item 6 -->
+                <div class="card menu-card visible" data-category="smoothies">
+                    <div style="position: relative; width: 100%;">
+                        <img src="https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&q=80&w=600"
+                            alt="Berry Smoothie"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                        <span class="menu-tag">Antioxidant</span>
+                    </div>
+                    <h3>Berry Blast Smoothie</h3>
+                    <p style="margin: 8px 0; font-weight: 600; color: var(--primary); font-size: 1.1rem;">$8.99</p>
+                    <p>Blueberries, strawberries, raspberries, Greek yogurt, and almond milk blended with honey.</p>
+                </div>
+
+                <!-- Page 2 Items -->
+                <!-- Item 7 -->
+                <div class="card menu-card" data-category="tacos">
+                    <div style="position: relative; width: 100%;">
+                        <img src="assets/images/fishtacos.jfif" alt="Fish Tacos"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                        <span class="menu-tag">Fresh</span>
+                    </div>
+                    <h3>Baja Crispy Fish Tacos</h3>
+                    <p style="margin: 8px 0; font-weight: 600; color: var(--primary); font-size: 1.1rem;">$12.49</p>
+                    <p>Crispy batter-fried fish, shredded cabbage, fresh pico de gallo, and chipotle lime crema in flour
+                        tortillas.</p>
+                </div>
+                <!-- Item 8 -->
+                <div class="card menu-card" data-category="smoothies">
+                    <div style="position: relative; width: 100%;">
+                        <img src="assets/images/mangopassion.jfif" alt="Tropical Smoothie"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                        <span class="menu-tag">Tropical</span>
+                    </div>
+                    <h3>Mango Passion Smoothie</h3>
+                    <p style="margin: 8px 0; font-weight: 600; color: var(--primary); font-size: 1.1rem;">$9.49</p>
+                    <p>Mango, passionfruit, pineapple, and oat milk blended to a creamy, refreshing tropical finish.</p>
+                </div>
+                <!-- Item 9 -->
+                <div class="card menu-card" data-category="bowls">
+                    <div style="position: relative; width: 100%;">
+                        <img src="https://images.unsplash.com/photo-1543339308-43e59d6b73a6?auto=format&fit=crop&q=80&w=600"
+                            alt="Teriyaki Salmon Bowl"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                        <span class="menu-tag">Omega-3</span>
+                    </div>
+                    <h3>Teriyaki Salmon Bowl</h3>
+                    <p style="margin: 8px 0; font-weight: 600; color: var(--primary); font-size: 1.1rem;">$15.99</p>
+                    <p>Wild-caught salmon, broccoli, edamame, shredded carrots, and brown rice with light teriyaki
+                        drizzle.</p>
+                </div>
+                <!-- Item 10 -->
+                <div class="card menu-card" data-category="burgers">
+                    <div style="position: relative; width: 100%;">
+                        <img src="https://images.unsplash.com/photo-1521305916504-4a1121188589?auto=format&fit=crop&q=80&w=600"
+                            alt="Cheese Burger"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                        <span class="menu-tag">Classic</span>
+                    </div>
+                    <h3>Double Cheeseburger</h3>
+                    <p style="margin: 8px 0; font-weight: 600; color: var(--primary); font-size: 1.1rem;">$11.99</p>
+                    <p>Two flame-grilled beef patties, double cheddar slices, mustard, ketchup, and pickle chips.</p>
+                </div>
+                <!-- Item 11 -->
+                <div class="card menu-card" data-category="bowls">
+                    <div style="position: relative; width: 100%;">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&q=80&w=600"
+                            alt="Greek Bowl"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                        <span class="menu-tag">Keto</span>
+                    </div>
+                    <h3>Greek Garden Bowl</h3>
+                    <p style="margin: 8px 0; font-weight: 600; color: var(--primary); font-size: 1.1rem;">$12.99</p>
+                    <p>Feta cheese, kalamata olives, cherry tomatoes, red onion, cucumbers, romaine lettuce, and olive
+                        oil.</p>
+                </div>
+                <!-- Item 12 -->
+                <div class="card menu-card" data-category="smoothies">
+                    <div style="position: relative; width: 100%;">
+                        <img src="assets/images/peanutbutter.jfif" alt="Protein Shake"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                        <span class="menu-tag">Active</span>
+                    </div>
+                    <h3>Peanut Butter Protein Shake</h3>
+                    <p style="margin: 8px 0; font-weight: 600; color: var(--primary); font-size: 1.1rem;">$9.99</p>
+                    <p>Natural peanut butter, plant protein, banana, dates, chia seeds, and unsweetened soy milk.</p>
+                </div>
+
+                <!-- Page 2 Items -->
+                <!-- Item 13 -->
+                <div class="card menu-card" data-category="burgers">
+                    <div style="position: relative; width: 100%;">
+                        <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&q=80&w=600"
+                            alt="Pulled Pork Burger"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                        <span class="menu-tag">Smoky</span>
+                    </div>
+                    <h3>BBQ Pulled Pork Roll</h3>
+                    <p style="margin: 8px 0; font-weight: 600; color: var(--primary); font-size: 1.1rem;">$13.49</p>
+                    <p>Slow-smoked pork shoulder, home BBQ glaze, creamy coleslaw, pickles, on a brioche bun.</p>
+                </div>
+                <!-- Item 14 -->
+                <div class="card menu-card" data-category="tacos">
+                    <div style="position: relative; width: 100%;">
+                        <img src="https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&q=80&w=600"
+                            alt="Shrimp Tacos"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                        <span class="menu-tag">Seafood</span>
+                    </div>
+                    <h3>Garlic Butter Shrimp Tacos</h3>
+                    <p style="margin: 8px 0; font-weight: 600; color: var(--primary); font-size: 1.1rem;">$13.99</p>
+                    <p>Sautéed shrimp in garlic lime butter, shredded green cabbage, mango salsa, and cilantro crema.
+                    </p>
+                </div>
+                <!-- Item 15 -->
+                <div class="card menu-card" data-category="smoothies">
+                    <div style="position: relative; width: 100%;">
+                        <img src="assets/images/supergreen.jfif" alt="Super Green Smoothie"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                        <span class="menu-tag">Cleanse</span>
+                    </div>
+                    <h3>Super Greens Matcha Shake</h3>
+                    <p style="margin: 8px 0; font-weight: 600; color: var(--primary); font-size: 1.1rem;">$9.49</p>
+                    <p>Ceremonial matcha, spinach, green apple, avocado, chia, blended with unsweetened almond milk.</p>
+                </div>
+                <!-- Item 16 -->
+                <div class="card menu-card" data-category="bowls">
+                    <div style="position: relative; width: 100%;">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=600"
+                            alt="Keto Salad"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                        <span class="menu-tag">Keto Bowl</span>
+                    </div>
+                    <h3>Keto Avocado Salad Bowl</h3>
+                    <p style="margin: 8px 0; font-weight: 600; color: var(--primary); font-size: 1.1rem;">$12.99</p>
+                    <p>Grilled chicken breast, crispy bacon, hard-boiled egg, avocado, cherry tomatoes, and blue cheese
+                        dressing.</p>
+                </div>
+                <!-- Item 17 -->
+                <div class="card menu-card" data-category="burgers">
+                    <div style="position: relative; width: 100%;">
+                        <img src="https://images.unsplash.com/photo-1508737027454-e6454ef45afd?auto=format&fit=crop&q=80&w=600"
+                            alt="Crispy Chicken Burger"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                        <span class="menu-tag">Crunchy</span>
+                    </div>
+                    <h3>Crispy Buttermilk Chicken Burger</h3>
+                    <p style="margin: 8px 0; font-weight: 600; color: var(--primary); font-size: 1.1rem;">$13.99</p>
+                    <p>Crispy fried chicken breast, spicy house mayonnaise, shredded lettuce, and pickles on a brioche
+                        bun.</p>
+                </div>
+                <!-- Item 18 -->
+                <div class="card menu-card" data-category="tacos">
+                    <div style="position: relative; width: 100%;">
+                        <img src="https://images.unsplash.com/photo-1615870216519-2f9fa575fa5c?auto=format&fit=crop&q=80&w=600"
+                            alt="Veggie Tacos"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                        <span class="menu-tag">Veggie</span>
+                    </div>
+                    <h3>Grilled Avocado & Corn Tacos</h3>
+                    <p style="margin: 8px 0; font-weight: 600; color: var(--primary); font-size: 1.1rem;">$10.99</p>
+                    <p>Grilled sliced avocado, charred street corn salsa, black beans, cotija cheese, and cilantro lime
+                        crema.</p>
+                </div>
+                <!-- Item 19 -->
+                <div class="card menu-card" data-category="tacos">
+                    <div style="position: relative; width: 100%;">
+                        <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&q=80&w=600"
+                            alt="Cilantro Chicken Tacos"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                        <span class="menu-tag">Fresh</span>
+                    </div>
+                    <h3>Cilantro Lime Chicken Tacos</h3>
+                    <p style="margin: 8px 0; font-weight: 600; color: var(--primary); font-size: 1.1rem;">$11.99</p>
+                    <p>Flame-grilled chicken, cilantro, sweet white onions, cotija cheese, and fresh zesty lime juice.
+                    </p>
+                </div>
+                <!-- Item 20 -->
+                <div class="card menu-card" data-category="bowls">
+                    <div style="position: relative; width: 100%;">
+                        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&q=80&w=600"
+                            alt="Warm Quinoa"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                        <span class="menu-tag">Vegan</span>
+                    </div>
+                    <h3>Warm Mediterranean Quinoa Bowl</h3>
+                    <p style="margin: 8px 0; font-weight: 600; color: var(--primary); font-size: 1.1rem;">$12.99</p>
+                    <p>Quinoa, roasted zucchini, bell peppers, eggplant, cherry tomatoes, kalamata olives, and pesto
+                        drizzle.</p>
+                </div>
+                <!-- Item 21 -->
+                <div class="card menu-card" data-category="burgers">
+                    <div style="position: relative; width: 100%;">
+                        <img src="assets/images/SpicyBurger.jfif" alt="Jalapeno Burger"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                        <span class="menu-tag">Spicy</span>
+                    </div>
+                    <h3>Jalapeño Popper Burger</h3>
+                    <p style="margin: 8px 0; font-weight: 600; color: var(--primary); font-size: 1.1rem;">$14.49</p>
+                    <p>Seared beef patty, crispy fried jalapeños, cream cheese spread, cheddar, and sweet chili sauce.
+                    </p>
+                </div>
+                <!-- Item 22 -->
+                <div class="card menu-card" data-category="tacos">
+                    <div style="position: relative; width: 100%;">
+                        <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&q=80&w=600"
+                            alt="Beef Tacos"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                        <span class="menu-tag">Classic</span>
+                    </div>
+                    <h3>Smoky Barbacoa Beef Tacos</h3>
+                    <p style="margin: 8px 0; font-weight: 600; color: var(--primary); font-size: 1.1rem;">$12.99</p>
+                    <p>Shredded barbacoa beef on soft corn tortillas, loaded with avocado salsa, cotija cheese, and
+                        cilantro.</p>
+                </div>
+                <!-- Item 23 -->
+                <div class="card menu-card" data-category="smoothies">
+                    <div style="position: relative; width: 100%;">
+                        <img src="assets/images/choclatecoco.jfif" alt="Chocolate Smoothie"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                        <span class="menu-tag">Indulgent</span>
+                    </div>
+                    <h3>Chocolate Cocoa Fuel Shake</h3>
+                    <p style="margin: 8px 0; font-weight: 600; color: var(--primary); font-size: 1.1rem;">$9.99</p>
+                    <p>Organic dark cocoa, banana, peanut butter, oat milk, whey protein, and dark chocolate flakes.</p>
+                </div>
+                <!-- Item 24 -->
+                <div class="card menu-card" data-category="bowls">
+                    <div style="position: relative; width: 100%;">
+                        <img src="assets/images/pottato.jfif" alt="Harvest Bowl"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                        <span class="menu-tag">Superfood</span>
+                    </div>
+                    <h3>Sweet Potato & Wild Rice Bowl</h3>
+                    <p style="margin: 8px 0; font-weight: 600; color: var(--primary); font-size: 1.1rem;">$13.49</p>
+                    <p>Wild rice, sweet potato, green apple, roasted almonds, baby spinach, goat cheese, and balsamic
+                        glaze.</p>
+                </div>
+            </div>
+
+            <!-- Pagination buttons -->
+            <div class="pagination-container">
+                <button class="page-btn" id="prev-page-btn" aria-label="Previous Page"><i
+                        class="fa-solid fa-chevron-left"></i></button>
+                <div id="page-numbers" style="display: flex; gap: 8px;">
+                    <!-- Inserted dynamically -->
+                </div>
+                <button class="page-btn" id="next-page-btn" aria-label="Next Page"><i
+                        class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4
+                        style="font-family: var(--font-heading); font-size: 1.5rem; color: var(--primary); display: flex; align-items: center; gap: 8px;">
+                        <img src="assets/images/logo.svg" alt="FreshBite" style="height: 36px;">
+                    </h4>
+                    <p>Fresh, local, healthy food on wheels. Follow us for live location updates and seasonal menus.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="menu.html">Menu</a>
+                    <a href="find-us.html">Find Us</a>
+                    <a href="catering.html">Catering</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i> TikTok</a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i> Facebook</a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i> Twitter</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Get weekly location updates and new menu alerts.</p>
+                    <div style="display: flex; gap: 8px; margin-top: 16px;">
+                        <input type="email" placeholder="Your email"
+                            style="background:#1B2631; border-color:#3E4149; color:#FFF;">
+                        <button class="btn btn-primary" style="padding: 12px;"><i
+                                class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FreshBite Healthy Food Truck. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/rtl-toggle.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Pagination and Category filtering logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = Array.from(document.querySelectorAll('.menu-card'));
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const pageNumbersContainer = document.getElementById('page-numbers');
+            const prevBtn = document.getElementById('prev-page-btn');
+            const nextBtn = document.getElementById('next-page-btn');
+
+            const itemsPerPage = 12;
+            let currentFilter = 'all';
+            let currentPage = 1;
+            let filteredCards = [...cards];
+
+            function updateMenu() {
+                // Filter
+                if (currentFilter === 'all') {
+                    filteredCards = [...cards];
+                } else {
+                    filteredCards = cards.filter(card => card.getAttribute('data-category') === currentFilter);
+                }
+
+                // Hide all cards
+                cards.forEach(card => card.classList.remove('visible'));
+
+                // Calculate pages
+                const totalPages = Math.ceil(filteredCards.length / itemsPerPage) || 1;
+                if (currentPage > totalPages) currentPage = totalPages;
+                if (currentPage < 1) currentPage = 1;
+
+                // Show page items
+                const start = (currentPage - 1) * itemsPerPage;
+                const end = start + itemsPerPage;
+                const pageCards = filteredCards.slice(start, end);
+                pageCards.forEach(card => card.classList.add('visible'));
+
+                // Render page buttons
+                pageNumbersContainer.innerHTML = '';
+                for (let i = 1; i <= totalPages; i++) {
+                    const btn = document.createElement('button');
+                    btn.className = `page-btn ${currentPage === i ? 'active' : ''}`;
+                    btn.textContent = i;
+                    btn.addEventListener('click', () => {
+                        currentPage = i;
+                        updateMenu();
+                    });
+                    pageNumbersContainer.appendChild(btn);
+                }
+
+                // Hide pagination controls if there's only 1 page
+                const pagContainer = document.querySelector('.pagination-container');
+                if (totalPages <= 1) {
+                    pagContainer.style.display = 'none';
+                } else {
+                    pagContainer.style.display = 'flex';
+                }
+
+                // Prev/Next control
+                prevBtn.disabled = currentPage === 1;
+                nextBtn.disabled = currentPage === totalPages;
+            }
+
+            // Filter button events
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.getAttribute('data-filter');
+                    currentPage = 1;
+                    updateMenu();
+                });
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    updateMenu();
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                const totalPages = Math.ceil(filteredCards.length / itemsPerPage);
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    updateMenu();
+                }
+            });
+
+            // Initialize
+            updateMenu();
+        });
+    </script>
+</body>
+
+</html>

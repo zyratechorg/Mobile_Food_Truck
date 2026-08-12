@@ -1,1 +1,310 @@
-index.html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshBite - Healthy Food Truck</title>
+    <meta name="description" content="FreshBite — fresh, local, healthy food on wheels. Discover our nutrient-packed menu, find us on the map, or book us for your next event.">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo.svg" alt="FreshBite" style="height: 36px;">
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="home2.html" class="nav-link">Home 2</a></li>
+                <li><a href="menu.html" class="nav-link">Menu</a></li>
+                <li><a href="find-us.html" class="nav-link">Find Us</a></li>
+                <li><a href="catering.html" class="nav-link">Catering</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-right">
+                <div class="nav-controls">
+                    <!-- Theme and RTL in Navbar (Desktop) -->
+                    <button class="icon-btn rtl-toggle-btn" aria-label="Toggle RTL" style="font-size: 0.9rem; font-weight: bold; width: auto; padding: 0 8px; border-radius: 4px;">RTL</button>
+                    <button class="icon-btn theme-toggle-btn" aria-label="Toggle Theme"><i
+                            class="fa-solid fa-moon"></i></button>
+                    <a href="login.html" class="btn btn-primary">Login</a>
+                </div>
+
+                <button class="hamburger"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-overlay"></div>
+    <div class="mobile-menu">
+        <button class="mobile-close"><i class="fa-solid fa-xmark"></i></button>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 20px;">
+            <li><a href="index.html" class="nav-link text-dark" style="font-size: 1.2rem;">Home</a></li>
+            <li><a href="home2.html" class="nav-link" style="font-size: 1.2rem;">Home 2</a></li>
+            <li><a href="menu.html" class="nav-link" style="font-size: 1.2rem;">Menu</a></li>
+            <li><a href="find-us.html" class="nav-link" style="font-size: 1.2rem;">Find Us</a></li>
+            <li><a href="catering.html" class="nav-link" style="font-size: 1.2rem;">Catering</a></li>
+            <li><a href="contact.html" class="nav-link" style="font-size: 1.2rem;">Contact</a></li>
+            <li><a href="login.html" class="btn btn-primary" style="text-align: center;">Login</a></li>
+        </ul>
+    </div>
+
+    <!-- Home Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Gourmet Eats On The Move</h1>
+            <p>Sizzling hot street favorites and fresh wholesome bites, cooked right in your neighborhood.</p>
+            <div class="hero-btns">
+                <a href="#locations" class="btn btn-primary"><i class="fa-solid fa-location-dot float"></i>Find Us
+                    Now</a>
+                <a href="catering.html" class="btn btn-outline" style="color:#fff; border-color:#fff;">Book Catering</a>
+            </div>
+        </div>
+    </section>
+    <!-- Live Locations (Mock) -->
+    <section id="locations" style="background: var(--accent);">
+        <div class="container">
+            <h2 class="section-heading">Spot Our Active Food Truck</h2>
+            <p class="section-subheading">Track our truck in real-time and find us serving delicious, gourmet street eats
+                in your area right now.</p>
+            <div
+                style="width: 100%; height: 400px; background: #e5e7eb; border-radius: 16px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1600"
+                    style="width:100%; height:100%; object-fit: cover; opacity: 0.5; position: absolute;" alt="Map">
+                <div style="z-index: 2; display: flex; gap: 24px;">
+                    <!-- Mock Markers -->
+                    <div
+                        style="width:40px;height:40px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-lg);animation:float 2s infinite;">
+                        <i class="fa-solid fa-burger"></i>
+                    </div>
+                    <div
+                        style="width:40px;height:40px;background:var(--secondary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-lg);animation:float 3s infinite;">
+                        <i class="fa-solid fa-pizza-slice"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Specialties -->
+    <section>
+        <div class="container">
+            <h2 class="section-heading">Our Chef-Crafted Specialties</h2>
+            <p class="section-subheading">Explore our range of gourmet food truck favorites, from wholesome artisan bowls to sizzling street food treats.</p>
+            <div class="card-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=600"
+                        alt="Smash Burgers"
+                        style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 24px;">
+                    <h3>Smash Burgers</h3>
+                    <p style="margin: 8px 0; font-weight: 500; color: var(--primary);">Artisan Brioche</p>
+                    <p>Double beef patties seared to perfection, melted cheddar, house sauce, and caramelized onions on toasted brioche.</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&q=80&w=600"
+                        alt="Gourmet Tacos"
+                        style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 24px;">
+                    <h3>Street Tacos</h3>
+                    <p style="margin: 8px 0; font-weight: 500; color: var(--primary);">Spicy & Zesty</p>
+                    <p>Slow-braised carnitas or grilled steak on fresh corn tortillas topped with chopped cilantro, onions, and key lime.</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=600"
+                        alt="Power Bowls"
+                        style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 24px;">
+                    <h3>Grain & Greens</h3>
+                    <p style="margin: 8px 0; font-weight: 500; color: var(--primary);">Nutrient Boost</p>
+                    <p>Hearty quinoa, organic greens, fresh avocado, roasted vegetables, grilled chicken, and honey tahini dressing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Dishes -->
+    <section>
+        <div class="container">
+            <h2 class="section-heading">Top Rated Dishes</h2>
+            <p class="section-subheading">Discover the most loved items on our menu, ordered again and again by our
+                community of street food lovers.</p>
+            <div class="card-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=600"
+                        alt="Smash Burger"
+                        style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 24px;">
+                    <h3>The Classic Smash Burger</h3>
+                    <p style="margin: 8px 0; font-weight: 500; color: var(--primary);">$12.99</p>
+                    <p>Sizzling smash beef patty, double American cheddar, pickles, onion, and our signature burger sauce.</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1574085733277-851d9d856a3a?auto=format&fit=crop&q=80&w=600"
+                        alt="Loaded Fries"
+                        style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 24px;">
+                    <h3>Gourmet Loaded Fries</h3>
+                    <p style="margin: 8px 0; font-weight: 500; color: var(--primary);">$9.99</p>
+                    <p>Crispy golden fries loaded with cheese sauce, crispy bacon bits, chopped jalapeños, and chives.</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=600"
+                        alt="Buddha Bowl"
+                        style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 24px;">
+                    <h3>Wholesome Buddha Bowl</h3>
+                    <p style="margin: 8px 0; font-weight: 500; color: var(--primary);">$13.99</p>
+                    <p>Roasted sweet potato, spiced chickpeas, avocado, quinoa, and tahini dressing on fresh baby spinach.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Where to Find Us -->
+    <section>
+        <div class="container">
+            <h2 class="section-heading">Weekly Location Schedule</h2>
+            <p class="section-subheading">Check out our regular spots across the city where we bring delicious meals
+                to your neighborhood every week.</p>
+            <div class="card-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&q=80&w=600"
+                        alt="Downtown"
+                        style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 24px;">
+                    <h3>Downtown Business District</h3>
+                    <p style="margin: 8px 0; font-weight: 500; color: var(--primary);">Mon - Fri</p>
+                    <p>Catch us during lunch hours serving office workers hot burgers, fresh tacos, and healthy grain bowls.</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&q=80&w=600"
+                        alt="Park"
+                        style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 24px;">
+                    <h3>Riverside Park</h3>
+                    <p style="margin: 8px 0; font-weight: 500; color: var(--primary);">Weekends</p>
+                    <p>Weekend family vibes at the park trail. Enjoy street food, smoothies, and delicious treats under the sun.</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&q=80&w=600"
+                        alt="Farmers Market"
+                        style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 24px;">
+                    <h3>Farmers Market</h3>
+                    <p style="margin: 8px 0; font-weight: 500; color: var(--primary);">Saturdays</p>
+                    <p>Join us at the local farmers market for our freshest seasonal wraps, fresh juices, and community vibes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Impact -->
+    <section style="background: var(--bg-color);">
+        <div class="container">
+            <h2 class="section-heading">Our Milestones</h2>
+            <p class="section-subheading">Our impact in the community, powered by fresh ingredients
+                and a passionate team.</p>
+            <div class="card-grid" style="gap: 40px;">
+                <div style="flex: 1; text-align: center;">
+                    <div
+                        style="font-size: 4rem; font-weight: 700; color: var(--primary); margin-bottom: 12px; font-family: var(--font-heading);">
+                        100%</div>
+                    <h3 style="margin-bottom: 8px; color: var(--text-dark);">Organic Ingredients</h3>
+                    <p style="color: #6B7280;">Locally sourced every day</p>
+                </div>
+                <div style="flex: 1; text-align: center;">
+                    <div
+                        style="font-size: 4rem; font-weight: 700; color: var(--primary); margin-bottom: 12px; font-family: var(--font-heading);">
+                        15K+</div>
+                    <h3 style="margin-bottom: 8px; color: var(--text-dark);">Happy Customers</h3>
+                    <p style="color: #6B7280;">Served fresh meals weekly</p>
+                </div>
+                <div style="flex: 1; text-align: center;">
+                    <div
+                        style="font-size: 4rem; font-weight: 700; color: var(--primary); margin-bottom: 12px; font-family: var(--font-heading);">
+                        4.9★</div>
+                    <h3 style="margin-bottom: 8px; color: var(--text-dark);">Average Rating</h3>
+                    <p style="color: #6B7280;">From verified food lovers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What Customers Say -->
+    <section style="background: var(--accent);">
+        <div class="container">
+            <h2 class="section-heading">Voice of the Community</h2>
+            <p class="section-subheading" style="color: #6B7280;">Real feedback from our amazing community of
+                food lovers and event partners.</p>
+            <div class="card-grid">
+                <div class="card">
+                    <div style="font-size: 2rem; color: var(--primary); margin-bottom: 16px;">★★★★★</div>
+                    <p style="font-style: italic; margin-bottom: 20px;">"The best acai bowl I've ever had! Fresh
+                        ingredients, generous portions, and the truck is always easy to find."</p>
+                    <h3 style="font-size: 1rem; color: var(--primary);">— Priya S.</h3>
+                    <p style="font-size: 0.9rem; color: #6B7280;">Regular Customer</p>
+                </div>
+                <div class="card">
+                    <div style="font-size: 2rem; color: var(--primary); margin-bottom: 16px;">★★★★★</div>
+                    <p style="font-style: italic; margin-bottom: 20px;">"We booked FreshBite for our corporate wellness
+                        day. Everyone loved the healthy options and the presentation was stunning!"</p>
+                    <h3 style="font-size: 1rem; color: var(--primary);">— David K.</h3>
+                    <p style="font-size: 0.9rem; color: #6B7280;">Corporate Client</p>
+                </div>
+                <div class="card">
+                    <div style="font-size: 2rem; color: var(--primary); margin-bottom: 16px;">★★★★★</div>
+                    <p style="font-style: italic; margin-bottom: 20px;">"FreshBite catered our outdoor wedding and
+                        guests couldn't stop talking about the smoothie bar and grain bowls!"</p>
+                    <h3 style="font-size: 1rem; color: var(--primary);">— Mia & Alex</h3>
+                    <p style="font-size: 0.9rem; color: #6B7280;">Wedding Couple</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4
+                        style="font-family: var(--font-heading); font-size: 1.5rem; color: var(--primary); display: flex; align-items: center; gap: 8px;">
+                        <img src="assets/images/logo.svg" alt="FreshBite" style="height: 36px;">
+                    </h4>
+                    <p>Fresh, local, healthy food on wheels. Follow us for live location updates and seasonal menus.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="menu.html">Menu</a>
+                    <a href="find-us.html">Find Us</a>
+                    <a href="catering.html">Catering</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i> TikTok</a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i> Facebook</a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i> Twitter</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Get weekly location updates and new menu alerts.</p>
+                    <div style="display: flex; gap: 8px; margin-top: 16px;">
+                        <input type="email" placeholder="Your email"
+                            style="background:#1B2631; border-color:#3E4149; color:#FFF;">
+                        <button class="btn btn-primary" style="padding: 12px;"><i
+                                class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FreshBite Healthy Food Truck. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/rtl-toggle.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

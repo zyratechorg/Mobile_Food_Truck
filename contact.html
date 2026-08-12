@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshBite - Contact Us</title>
+    <meta name="description" content="Get in touch with FreshBite. Reach out for catering bookings, event inquiries, or follow us on social media for live location updates.">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 48px;
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-container>div {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding-top: 120px !important;
+                height: auto !important;
+                min-height: 40vh;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo"><img src="assets/images/logo.svg" alt="FreshBite"
+                    style="height: 36px;"></a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="home2.html" class="nav-link">Home 2</a></li>
+                <li><a href="menu.html" class="nav-link">Menu</a></li>
+                <li><a href="find-us.html" class="nav-link">Find Us</a></li>
+                <li><a href="catering.html" class="nav-link">Catering</a></li>
+                <li><a href="contact.html" class="nav-link active">Contact</a></li>
+            </ul>
+            <div class="nav-right">
+                <div class="nav-controls">
+                    <button class="icon-btn rtl-toggle-btn" style="font-size: 0.9rem; font-weight: bold; width: auto; padding: 0 8px; border-radius: 4px;">RTL</button>
+                    <button class="icon-btn theme-toggle-btn"><i class="fa-solid fa-moon"></i></button>
+                    <a href="login.html" class="btn btn-primary">Login</a>
+                </div>
+                <button class="hamburger"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-overlay"></div>
+    <div class="mobile-menu">
+        <button class="mobile-close"><i class="fa-solid fa-xmark"></i></button>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 20px;">
+            <li><a href="index.html" class="nav-link text-dark" style="font-size: 1.2rem;">Home</a></li>
+            <li><a href="home2.html" class="nav-link" style="font-size: 1.2rem;">Home 2</a></li>
+            <li><a href="menu.html" class="nav-link" style="font-size: 1.2rem;">Menu</a></li>
+            <li><a href="find-us.html" class="nav-link" style="font-size: 1.2rem;">Find Us</a></li>
+            <li><a href="catering.html" class="nav-link" style="font-size: 1.2rem;">Catering</a></li>
+            <li><a href="contact.html" class="nav-link active" style="font-size: 1.2rem;">Contact</a></li>
+            <li><a href="login.html" class="btn btn-primary" style="text-align: center;">Login</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero"
+        style="height: 40vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1600') center/cover;">
+        <div class="hero-content">
+            <h1>Get in Touch</h1>
+            <p>We'd love to hear from you. Reach out for catering bookings, location updates, or just to say hello</p>
+        </div>
+    </section>
+
+    <!-- Contact Form + Info -->
+    <section>
+        <div class="container">
+            <div class="contact-container">
+                <!-- Left: Contact Form -->
+                <div>
+                    <h2 class="section-heading">Send a Message</h2>
+                    <p class="section-subheading">Have a catering request or want to know where we'll be next? Fill out
+                        the form and our team will get back to you within 24 hours.</p>
+                    <form style="display: flex; flex-direction: column; gap: 20px;">
+                        <input type="text" placeholder="Full Name" required>
+                        <input type="email" placeholder="Email Address" required>
+                        <input type="text" placeholder="Subject">
+                        <textarea rows="6" placeholder="Your Message" required></textarea>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+
+                <!-- Right: Contact Info -->
+                <div>
+                    <h2 class="section-heading">Contact Info</h2>
+                    <p class="section-subheading">Find our direct contact details and follow us for live updates.</p>
+
+                    <!-- Contact Details -->
+                    <div style="display: flex; flex-direction: column; gap: 28px; margin-top: 32px;">
+                        <div style="text-align: center;">
+                            <i class="fa-solid fa-phone"
+                                style="color: var(--primary); font-size: 1.5rem; margin-bottom: 12px; display: block;"></i>
+                            <h4 style="color: var(--text-dark); margin-bottom: 4px;">Call Us</h4>
+                            <p style="color: var(--text-light);">+1 (555) FRESH-BITE</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <i class="fa-solid fa-envelope"
+                                style="color: var(--primary); font-size: 1.5rem; margin-bottom: 12px; display: block;"></i>
+                            <h4 style="color: var(--text-dark); margin-bottom: 4px;">Email Us</h4>
+                            <p style="color: var(--text-light);">hello@freshbite.com</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <i class="fa-solid fa-clock"
+                                style="color: var(--primary); font-size: 1.5rem; margin-bottom: 12px; display: block;"></i>
+                            <h4 style="color: var(--text-dark); margin-bottom: 4px;">Operating Hours</h4>
+                            <p style="color: var(--text-light);">Mon - Sat: 7:00 AM - 4:00 PM</p>
+                        </div>
+                    </div>
+
+                    <!-- Divider -->
+                    <div style="height: 1px; background: var(--border-color); margin: 20px 0;"></div>
+
+                    <!-- Social Icons -->
+                    <div style="text-align: center;">
+                        <h4 style="color: var(--text-dark); margin-bottom: 16px;">Follow Us for Live Updates</h4>
+                        <div style="display: flex; gap: 12px; justify-content: center;">
+                            <a href="#"
+                                style="width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: #FFF; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; transition: all 0.3s ease;"
+                                onmouseover="this.style.transform='scale(1.1)'"
+                                onmouseout="this.style.transform='scale(1)'">
+                                <i class="fa-brands fa-instagram"></i>
+                            </a>
+                            <a href="#"
+                                style="width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: #FFF; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; transition: all 0.3s ease;"
+                                onmouseover="this.style.transform='scale(1.1)'"
+                                onmouseout="this.style.transform='scale(1)'">
+                                <i class="fa-brands fa-tiktok"></i>
+                            </a>
+                            <a href="#"
+                                style="width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: #FFF; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; transition: all 0.3s ease;"
+                                onmouseover="this.style.transform='scale(1.1)'"
+                                onmouseout="this.style.transform='scale(1)'">
+                                <i class="fa-brands fa-facebook-f"></i>
+                            </a>
+                            <a href="#"
+                                style="width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: #FFF; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; transition: all 0.3s ease;"
+                                onmouseover="this.style.transform='scale(1.1)'"
+                                onmouseout="this.style.transform='scale(1)'">
+                                <i class="fa-brands fa-twitter"></i>
+                            </a>
+                            <a href="#"
+                                style="width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: #FFF; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; transition: all 0.3s ease;"
+                                onmouseover="this.style.transform='scale(1.1)'"
+                                onmouseout="this.style.transform='scale(1)'">
+                                <i class="fa-brands fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section style="padding: 0 0 80px;">
+        <div class="container">
+            <h2 class="section-heading">Our Home Base</h2>
+            <p class="section-subheading">Our central kitchen where we prep fresh ingredients daily and coordinate
+                our weekly truck schedule across the city.</p>
+            <div
+                style="width: 100%; height: 450px; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-md); border: 1px solid var(--border-color);">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.2528082187!2d-74.119763973046!3d40.69766374874431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2sin!4v1711445000000!5m2!1sen!2sin"
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4
+                        style="font-family: var(--font-heading); font-size: 1.5rem; color: var(--primary); display: flex; align-items: center; gap: 8px;">
+                        <img src="assets/images/logo.svg" alt="FreshBite" style="height: 36px;">
+                    </h4>
+                    <p>Fresh, local, healthy food on wheels. Follow us for live location updates and seasonal menus.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="menu.html">Menu</a>
+                    <a href="find-us.html">Find Us</a>
+                    <a href="catering.html">Catering</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i> TikTok</a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i> Facebook</a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i> Twitter</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Get weekly location updates and new menu alerts.</p>
+                    <div style="display: flex; gap: 8px; margin-top: 16px;">
+                        <input type="email" placeholder="Your email"
+                            style="background:#1B2631; border-color:#3E4149; color:#FFF;">
+                        <button class="btn btn-primary" style="padding: 12px;">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FreshBite Healthy Food Truck. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/rtl-toggle.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
