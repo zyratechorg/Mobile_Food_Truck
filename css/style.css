@@ -606,17 +606,26 @@ footer {
 }
 
 [dir="rtl"] .mobile-menu {
-  right: auto;
-  left: -100%;
+  left: auto !important;
+  right: -100%;
+  transition: right 0.3s ease;
+  text-align: right;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.1);
 }
 
 [dir="rtl"] .mobile-menu.active {
-  left: 0;
+  right: 0;
+  left: auto !important;
 }
 
 [dir="rtl"] .mobile-close {
-  right: auto;
-  left: 24px;
+  left: auto !important;
+  right: 24px;
+}
+
+[dir="rtl"] .nav-links {
+  direction: rtl !important;
+  flex-direction: row !important;
 }
 
 [dir="rtl"] .footer-grid {
@@ -649,12 +658,7 @@ textarea:focus {
 
 @media (max-width: 768px) {
   .nav-controls {
-    display: flex !important;
-    gap: 8px;
-  }
-
-  .nav-controls .btn-primary {
-    display: none;
+    display: none !important;
   }
 
   .nav-right {

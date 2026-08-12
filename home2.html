@@ -122,6 +122,10 @@
             <li><a href="contact.html" class="nav-link" style="font-size: 1.2rem;">Contact</a></li>
             <li><a href="login.html" class="btn btn-primary" style="text-align: center;">Login</a></li>
         </ul>
+        <div class="mobile-controls" style="display: flex; gap: 16px; margin-top: auto; padding-top: 20px; border-top: 1px solid var(--border-color); justify-content: center;">
+            <button class="icon-btn rtl-toggle-btn" aria-label="Toggle RTL" style="font-size: 0.9rem; font-weight: bold; width: auto; padding: 0 16px; border-radius: 4px; border: 1px solid var(--border-color); height: 40px; color: var(--text-dark);">RTL</button>
+            <button class="icon-btn theme-toggle-btn" aria-label="Toggle Theme" style="border: 1px solid var(--border-color); border-radius: 50%; width: 40px; height: 40px; color: var(--text-dark);"><i class="fa-solid fa-moon"></i></button>
+        </div>
     </div>
 
     <section class="home2-hero-section"
@@ -132,7 +136,7 @@
                 <div
                     style="animation: slideUp 1s ease-out 0.3s both; display: flex; flex-direction: column; align-items: flex-start; text-align: left;">
                     <div
-                        style="display: inline-block; background: var(--primary); color: #FFF; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 20px;">
+                        style="display: inline-block; background: var(--primary); color: #FFF; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 20px; align-self: center;">
                         🍔 Premium Mobile Eats</div>
                     <h1
                         style="font-size: 4rem; font-family: var(--font-heading); color: var(--text-dark); line-height: 1.2; margin-bottom: 20px;">
@@ -141,7 +145,7 @@
                         style="font-size: 1.2rem; color: var(--text-light); margin-bottom: 28px; line-height: 1.6; max-width: 600px;">
                         Savor our popular street food classics and fresh ingredients seared to perfection. Catch our
                         truck daily or book us for your next corporate event.</p>
-                    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                    <div class="hero-btns-home2" style="display: flex; gap: 16px; flex-wrap: wrap; align-self: center; justify-content: center;">
                         <a href="menu.html" class="btn btn-primary" style="padding: 14px 28px;">See Full Menu</a>
                         <a href="catering.html" class="btn btn-outline" style="padding: 14px 28px;">Book Catering</a>
                     </div>
@@ -167,6 +171,11 @@
         </div>
 
         <style>
+            [dir="rtl"] .hero-btns-home2 {
+                align-self: center;
+                justify-content: center;
+            }
+
             .home2-hero-section {
                 min-height: 80vh;
                 overflow: hidden;
@@ -317,8 +326,8 @@
                     </div>
                 </div>
                 <div
-                    style="background: #FFF; color: var(--text-dark); padding: 32px; border-radius: 20px; box-shadow: var(--shadow-lg); box-sizing: border-box; width: 100%; max-width: 100%;">
-                    <h3 style="font-size: 1.5rem; margin-bottom: 20px; text-align: center; color: var(--secondary);">
+                    style="background: var(--bg-card); color: var(--text-dark); padding: 32px; border-radius: 20px; box-shadow: var(--shadow-lg); box-sizing: border-box; width: 100%; max-width: 100%; border: 1px solid var(--border-color);">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 20px; text-align: center; color: var(--text-dark);">
                         Quick Event Estimator</h3>
                     <form style="display: flex; flex-direction: column; gap: 16px; width: 100%; box-sizing: border-box;"
                         onsubmit="event.preventDefault(); alert('Booking request sent successfully!');">
@@ -327,7 +336,7 @@
                                 style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; text-align: left;">Estimated
                                 Guest Count</label>
                             <select
-                                style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; background: #fff; box-sizing: border-box;">
+                                style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-color); color: var(--text-dark); box-sizing: border-box;">
                                 <option>50 - 100 Guests</option>
                                 <option>100 - 250 Guests</option>
                                 <option>250+ Guests</option>
@@ -338,7 +347,7 @@
                                 style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; text-align: left;">Select
                                 Your Menu Style</label>
                             <select
-                                style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; background: #fff; box-sizing: border-box;">
+                                style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-color); color: var(--text-dark); box-sizing: border-box;">
                                 <option>Burgers & loaded fries classics</option>
                                 <option>Street taco fiesta bar</option>
                                 <option>Wholesome bowls & smoothies</option>
