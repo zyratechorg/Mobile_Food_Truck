@@ -52,8 +52,24 @@
 }
 
 .auth-logo {
-  text-align: center;
-  margin-bottom: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 8px 0;
+}
+
+.auth-logo a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.auth-logo a:hover {
+  background: var(--accent);
 }
 
 .auth-logo h2 {

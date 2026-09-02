@@ -9,6 +9,8 @@
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 </head>
 
 <body>
@@ -73,26 +75,382 @@
             </div>
         </div>
     </section>
-    <!-- Live Locations (Mock) -->
-    <section id="locations" style="background: var(--accent);">
+    <!-- Live Interactive Locations Map Section -->
+    <section id="locations" style="background: var(--accent); padding: 60px 0;">
+        <style>
+            .live-dot {
+                width: 10px;
+                height: 10px;
+                background-color: var(--primary);
+                border-radius: 50%;
+                display: inline-block;
+                box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7);
+                animation: pulse-ring 1.8s infinite cubic-bezier(0.66, 0, 0, 1);
+            }
+            @keyframes pulse-ring {
+                to {
+                    box-shadow: 0 0 0 10px rgba(46, 204, 113, 0);
+                }
+            }
+
+            .map-header-flex {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+                flex-wrap: wrap;
+                gap: 20px;
+                margin-bottom: 28px;
+            }
+
+            .map-controls-group {
+                display: flex;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+
+            .map-search-box {
+                position: relative;
+                min-width: 260px;
+            }
+
+            .map-search-box input {
+                padding-left: 38px;
+                border-radius: 8px;
+                height: 42px;
+                font-size: 0.9rem;
+                border: 1px solid var(--border-color);
+                background: var(--bg-card);
+                color: var(--text-dark);
+            }
+
+            .map-search-box i {
+                position: absolute;
+                left: 14px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: var(--text-light);
+            }
+
+            .map-layout-grid {
+                display: grid;
+                grid-template-columns: 360px 1fr;
+                gap: 24px;
+                background: var(--bg-card);
+                border: 1px solid var(--border-color);
+                border-radius: 20px;
+                padding: 20px;
+                box-shadow: var(--shadow-md);
+            }
+
+            .map-sidebar-list {
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+                max-height: 500px;
+                overflow-y: auto;
+                padding-right: 6px;
+            }
+
+            .map-sidebar-list::-webkit-scrollbar {
+                width: 6px;
+            }
+            .map-sidebar-list::-webkit-scrollbar-thumb {
+                background: var(--border-color);
+                border-radius: 4px;
+            }
+
+            .truck-map-card {
+                background: var(--bg-color);
+                border: 1px solid var(--border-color);
+                border-radius: 12px;
+                padding: 16px;
+                cursor: pointer;
+                transition: all 0.25s ease;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .truck-map-card:hover, .truck-map-card.active-card {
+                border-color: var(--primary);
+                box-shadow: 0 4px 16px rgba(46, 204, 113, 0.15);
+                transform: translateY(-2px);
+            }
+
+            .truck-map-card.active-card {
+                background: rgba(46, 204, 113, 0.05);
+            }
+
+            .truck-card-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .truck-card-title {
+                font-family: var(--font-heading);
+                font-weight: 700;
+                font-size: 1rem;
+                color: var(--text-dark);
+            }
+
+            .truck-status-badge {
+                font-size: 0.75rem;
+                font-weight: 600;
+                padding: 3px 8px;
+                border-radius: 12px;
+                display: inline-block;
+            }
+
+            .status-open {
+                background: rgba(46, 204, 113, 0.15);
+                color: #27ae60;
+            }
+
+            .status-scheduled {
+                background: rgba(243, 156, 18, 0.15);
+                color: #d35400;
+            }
+
+            .truck-card-meta {
+                font-size: 0.85rem;
+                color: var(--text-light);
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .truck-card-actions {
+                display: flex;
+                gap: 8px;
+                margin-top: 6px;
+            }
+
+            .truck-card-btn {
+                flex: 1;
+                padding: 6px 10px;
+                border-radius: 6px;
+                font-size: 0.8rem;
+                font-weight: 600;
+                border: 1px solid var(--border-color);
+                background: var(--bg-card);
+                color: var(--text-dark);
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+                transition: all 0.2s ease;
+                text-decoration: none;
+            }
+
+            .truck-card-btn:hover {
+                border-color: var(--primary);
+                color: var(--primary);
+            }
+
+            .truck-card-btn.primary-btn {
+                background: var(--primary);
+                color: #ffffff;
+                border-color: var(--primary);
+            }
+
+            .truck-card-btn.primary-btn:hover {
+                filter: brightness(1.1);
+                color: #ffffff;
+            }
+
+            .map-wrapper {
+                position: relative;
+                width: 100%;
+                height: 500px;
+                border-radius: 14px;
+                overflow: hidden;
+                border: 1px solid var(--border-color);
+            }
+
+            #food-truck-map {
+                width: 100%;
+                height: 100%;
+                z-index: 1;
+            }
+
+            /* Custom Leaflet Markers */
+            .custom-truck-marker {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                border-radius: 50% !important;
+                background: var(--primary) !important;
+                color: #ffffff !important;
+                font-size: 1.1rem !important;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3) !important;
+                border: 3px solid #ffffff !important;
+                transition: all 0.25s ease !important;
+            }
+
+            .custom-truck-marker.marker-active {
+                transform: scale(1.25) !important;
+                background: #e67e22 !important;
+                box-shadow: 0 6px 18px rgba(230, 126, 34, 0.5) !important;
+            }
+
+            .custom-truck-marker.user-marker {
+                background: #3498db !important;
+                border-color: #ffffff !important;
+                box-shadow: 0 0 0 6px rgba(52, 152, 219, 0.3) !important;
+            }
+
+            /* Leaflet Popup Override */
+            .leaflet-popup-content-wrapper {
+                border-radius: 12px !important;
+                padding: 0 !important;
+                overflow: hidden;
+                box-shadow: var(--shadow-lg) !important;
+                background: var(--bg-card) !important;
+                color: var(--text-dark) !important;
+            }
+
+            .leaflet-popup-content {
+                margin: 0 !important;
+                width: 250px !important;
+                line-height: 1.4 !important;
+            }
+
+            .map-popup-card {
+                background: var(--bg-card);
+                color: var(--text-dark);
+            }
+
+            .map-popup-img {
+                width: 100%;
+                height: 110px;
+                object-fit: cover;
+            }
+
+            .map-popup-body {
+                padding: 14px;
+            }
+
+            .map-popup-title {
+                font-family: var(--font-heading);
+                font-weight: 700;
+                font-size: 0.95rem;
+                margin-bottom: 4px;
+                color: var(--text-dark);
+            }
+
+            .map-popup-text {
+                font-size: 0.8rem;
+                color: var(--text-light);
+                margin-bottom: 6px;
+            }
+
+            .map-popup-btn {
+                display: block;
+                width: 100%;
+                text-align: center;
+                background: var(--primary);
+                color: #ffffff !important;
+                padding: 8px 12px;
+                border-radius: 6px;
+                font-size: 0.85rem;
+                font-weight: 600;
+                text-decoration: none;
+                margin-top: 8px;
+                transition: filter 0.2s ease;
+            }
+
+            .map-popup-btn:hover {
+                filter: brightness(1.1);
+            }
+
+            .geo-status-banner {
+                margin-top: 12px;
+                padding: 10px 16px;
+                border-radius: 8px;
+                font-size: 0.85rem;
+                font-weight: 500;
+                display: none;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .geo-status-banner.success {
+                display: flex;
+                background: rgba(46, 204, 113, 0.15);
+                color: #27ae60;
+                border: 1px solid rgba(46, 204, 113, 0.3);
+            }
+
+            .geo-status-banner.error {
+                display: flex;
+                background: rgba(231, 76, 60, 0.15);
+                color: #c0392b;
+                border: 1px solid rgba(231, 76, 60, 0.3);
+            }
+
+            @media (max-width: 968px) {
+                .map-layout-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .map-sidebar-list {
+                    max-height: 280px;
+                    order: 2;
+                }
+
+                .map-wrapper {
+                    height: 350px;
+                    order: 1;
+                }
+
+                .map-header-flex {
+                    flex-direction: column;
+                    align-items: stretch;
+                }
+
+                .map-controls-group {
+                    width: 100%;
+                }
+
+                .map-search-box {
+                    flex: 1;
+                }
+            }
+        </style>
+
         <div class="container">
-            <h2 class="section-heading">Spot Our Active Food Truck</h2>
-            <p class="section-subheading">Track our truck in real-time and find us serving delicious, gourmet street eats
-                in your area right now.</p>
-            <div
-                style="width: 100%; height: 400px; background: #e5e7eb; border-radius: 16px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
-                <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1600"
-                    style="width:100%; height:100%; object-fit: cover; opacity: 0.5; position: absolute;" alt="Map">
-                <div style="z-index: 2; display: flex; gap: 24px;">
-                    <!-- Mock Markers -->
-                    <div
-                        style="width:40px;height:40px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-lg);animation:float 2s infinite;">
-                        <i class="fa-solid fa-burger"></i>
+            <div class="map-header-flex">
+                <div>
+                    <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(46, 204, 113, 0.15); color: var(--primary); font-weight: 600; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; margin-bottom: 12px;">
+                        <span class="live-dot"></span> <span id="active-truck-count">3 Food Trucks Active Now</span>
                     </div>
-                    <div
-                        style="width:40px;height:40px;background:var(--secondary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-lg);animation:float 3s infinite;">
-                        <i class="fa-solid fa-pizza-slice"></i>
+                    <h2 class="section-heading" style="text-align: left; margin-bottom: 8px;">Spot Our Active Food Trucks</h2>
+                    <p style="color: var(--text-light); margin: 0;">Track our mobile kitchens live on the map, check today's schedule, and navigate to your nearest truck.</p>
+                </div>
+                <div class="map-controls-group">
+                    <div class="map-search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="map-search-input" placeholder="Search location, truck, or menu item...">
                     </div>
+                    <button id="find-near-me-btn" class="btn btn-outline" style="height: 42px; padding: 0 16px; font-size: 0.9rem; border-radius: 8px;">
+                        <i class="fa-solid fa-location-crosshairs"></i> Find Near Me
+                    </button>
+                </div>
+            </div>
+
+            <div id="geo-status" class="geo-status-banner"></div>
+
+            <div class="map-layout-grid">
+                <!-- Sidebar Cards Container -->
+                <div class="map-sidebar-list" id="truck-location-list">
+                    <!-- Populated via JavaScript -->
+                </div>
+
+                <!-- Leaflet Interactive Map Canvas -->
+                <div class="map-wrapper">
+                    <div id="food-truck-map"></div>
                 </div>
             </div>
         </div>
@@ -272,7 +630,9 @@
                 <div class="footer-col">
                     <h4
                         style="font-family: var(--font-heading); font-size: 1.5rem; color: var(--primary); display: flex; align-items: center; gap: 8px;">
-                        <img src="assets/images/logo.svg" alt="FreshBite" style="height: 36px;">
+                        <a href="index.html" class="logo">
+                            <img src="assets/images/logo.svg" alt="FreshBite" style="height: 36px;">
+                        </a>
                     </h4>
                     <p>Fresh, local, healthy food on wheels. Follow us for live location updates and seasonal menus.</p>
                 </div>
@@ -309,6 +669,296 @@
 
     <script src="js/rtl-toggle.js"></script>
     <script src="js/script.js"></script>
+    <!-- Leaflet Map JS Library -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Food Truck Interactive Map Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mapElement = document.getElementById('food-truck-map');
+            if (!mapElement) return;
+
+            // Food Trucks Location Dataset
+            const foodTrucks = [
+                {
+                    id: 1,
+                    name: "FreshBite Express #1",
+                    tagline: "Smash Burgers & Loaded Fries",
+                    status: "OPEN NOW",
+                    statusClass: "status-open",
+                    hours: "11:00 AM – 3:00 PM",
+                    address: "Financial District, Wall St & Broad St",
+                    lat: 40.7068,
+                    lng: -74.0090,
+                    icon: "fa-burger",
+                    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=600",
+                    menu: "Classic Smash Burger, Garlic Truffle Fries"
+                },
+                {
+                    id: 2,
+                    name: "FreshBite Green Bowl #2",
+                    tagline: "Organic Grain Bowls & Smoothies",
+                    status: "OPEN NOW",
+                    statusClass: "status-open",
+                    hours: "10:00 AM – 6:00 PM",
+                    address: "Riverside Park Trail Entrance",
+                    lat: 40.7870,
+                    lng: -73.9780,
+                    icon: "fa-bowl-food",
+                    image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=600",
+                    menu: "Buddha Protein Bowl, Detox Smoothie"
+                },
+                {
+                    id: 3,
+                    name: "FreshBite Street Tacos #3",
+                    tagline: "Slow-Braised Carnitas & Tacos",
+                    status: "OPEN NOW",
+                    statusClass: "status-open",
+                    hours: "11:30 AM – 4:00 PM",
+                    address: "Tech Park, Building C Plaza",
+                    lat: 40.7410,
+                    lng: -73.9890,
+                    icon: "fa-pizza-slice",
+                    image: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&q=80&w=600",
+                    menu: "Carnitas Street Tacos, Mango Salsa Wrap"
+                },
+                {
+                    id: 4,
+                    name: "FreshBite Campus Hub #4",
+                    tagline: "Artisan Wraps & Acai Bowls",
+                    status: "SCHEDULED",
+                    statusClass: "status-scheduled",
+                    hours: "Arriving Today 4:30 PM",
+                    address: "State University, Central Quad",
+                    lat: 40.7300,
+                    lng: -73.9980,
+                    icon: "fa-truck",
+                    image: "https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?auto=format&fit=crop&q=80&w=600",
+                    menu: "Berry Acai Bowl, Chicken Pesto Wrap"
+                }
+            ];
+
+            // Initialize Leaflet Map
+            const map = L.map('food-truck-map', {
+                zoomControl: true,
+                scrollWheelZoom: false
+            }).setView([40.7420, -73.9920], 12);
+
+            // Add High-Quality Tile Layer (CartoDB Voyager)
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+                maxZoom: 19,
+                subdomains: 'abcd',
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+            }).addTo(map);
+
+            const markersMap = {};
+            const sidebarList = document.getElementById('truck-location-list');
+            const searchInput = document.getElementById('map-search-input');
+            const findNearMeBtn = document.getElementById('find-near-me-btn');
+            const geoStatus = document.getElementById('geo-status');
+            let userMarker = null;
+
+            // Render Sidebar Cards and Map Markers
+            function renderTrucks(items) {
+                sidebarList.innerHTML = '';
+
+                // Clear existing truck markers
+                Object.keys(markersMap).forEach(id => {
+                    if (markersMap[id]) map.removeLayer(markersMap[id]);
+                });
+
+                if (items.length === 0) {
+                    sidebarList.innerHTML = '<div style="padding: 20px; text-align: center; color: var(--text-light);">No food trucks match your search.</div>';
+                    return;
+                }
+
+                items.forEach(truck => {
+                    // Create Custom Leaflet HTML Marker
+                    const customIcon = L.divIcon({
+                        className: `custom-truck-marker marker-${truck.id}`,
+                        html: `<i class="fa-solid ${truck.icon}"></i>`,
+                        iconSize: [44, 44],
+                        iconAnchor: [22, 22],
+                        popupAnchor: [0, -22]
+                    });
+
+                    // Add Marker to Map
+                    const marker = L.marker([truck.lat, truck.lng], { icon: customIcon }).addTo(map);
+
+                    const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${truck.lat},${truck.lng}`;
+
+                    const popupContent = `
+                        <div class="map-popup-card">
+                            <img src="${truck.image}" alt="${truck.name}" class="map-popup-img">
+                            <div class="map-popup-body">
+                                <div class="map-popup-title">${truck.name}</div>
+                                <div class="map-popup-text"><i class="fa-solid fa-clock" style="color: var(--primary);"></i> ${truck.hours}</div>
+                                <div class="map-popup-text"><i class="fa-solid fa-location-dot" style="color: var(--primary);"></i> ${truck.address}</div>
+                                <div class="map-popup-text"><strong>Specialty:</strong> ${truck.menu}</div>
+                                <a href="${directionsUrl}" target="_blank" rel="noopener" class="map-popup-btn">
+                                    <i class="fa-solid fa-diamond-turn-right"></i> Get Directions
+                                </a>
+                            </div>
+                        </div>
+                    `;
+
+                    marker.bindPopup(popupContent);
+                    markersMap[truck.id] = marker;
+
+                    // Marker click syncs sidebar card selection
+                    marker.on('click', () => {
+                        highlightCard(truck.id);
+                    });
+
+                    // Create Sidebar Card HTML
+                    const card = document.createElement('div');
+                    card.className = `truck-map-card card-${truck.id}`;
+                    card.setAttribute('data-id', truck.id);
+                    card.innerHTML = `
+                        <div class="truck-card-header">
+                            <div class="truck-card-title">${truck.name}</div>
+                            <span class="truck-status-badge ${truck.statusClass}">${truck.status}</span>
+                        </div>
+                        <div class="truck-card-meta">
+                            <i class="fa-solid fa-location-dot" style="color: var(--primary);"></i> ${truck.address}
+                        </div>
+                        <div class="truck-card-meta">
+                            <i class="fa-solid fa-clock" style="color: var(--primary);"></i> ${truck.hours}
+                        </div>
+                        <div style="font-size: 0.8rem; color: var(--text-light); margin-top: 2px;">
+                            <strong>Popular:</strong> ${truck.menu}
+                        </div>
+                        <div class="truck-card-actions">
+                            <button class="truck-card-btn view-map-btn">
+                                <i class="fa-solid fa-crosshairs"></i> View on Map
+                            </button>
+                            <a href="${directionsUrl}" target="_blank" rel="noopener" class="truck-card-btn primary-btn">
+                                <i class="fa-solid fa-directions"></i> Nav
+                            </a>
+                        </div>
+                    `;
+
+                    // Card click handler
+                    card.addEventListener('click', (e) => {
+                        // Prevent conflict if clicking direct external directions link
+                        if (e.target.closest('.primary-btn')) return;
+                        selectTruck(truck);
+                    });
+
+                    sidebarList.appendChild(card);
+                });
+            }
+
+            function selectTruck(truck) {
+                highlightCard(truck.id);
+                const marker = markersMap[truck.id];
+                if (marker) {
+                    map.flyTo([truck.lat, truck.lng], 14, {
+                        duration: 1.2,
+                        easeLinearity: 0.25
+                    });
+                    marker.openPopup();
+                }
+            }
+
+            function highlightCard(truckId) {
+                document.querySelectorAll('.truck-map-card').forEach(c => c.classList.remove('active-card'));
+                document.querySelectorAll('.custom-truck-marker').forEach(m => m.classList.remove('marker-active'));
+
+                const selectedCard = document.querySelector(`.truck-map-card[data-id="${truckId}"]`);
+                if (selectedCard) {
+                    selectedCard.classList.add('active-card');
+                    selectedCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+
+                const markerEl = document.querySelector(`.marker-${truckId}`);
+                if (markerEl) {
+                    markerEl.classList.add('marker-active');
+                }
+            }
+
+            // Real-Time Search Filter
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase().trim();
+                const filtered = foodTrucks.filter(truck =>
+                    truck.name.toLowerCase().includes(query) ||
+                    truck.address.toLowerCase().includes(query) ||
+                    truck.tagline.toLowerCase().includes(query) ||
+                    truck.menu.toLowerCase().includes(query)
+                );
+                renderTrucks(filtered);
+            });
+
+            // Find Near Me - Geolocation Feature
+            findNearMeBtn.addEventListener('click', () => {
+                if (!navigator.geolocation) {
+                    showGeoStatus('Geolocation is not supported by your browser.', 'error');
+                    return;
+                }
+
+                findNearMeBtn.disabled = true;
+                findNearMeBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Locating...';
+
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const userLat = position.coords.latitude;
+                        const userLng = position.coords.longitude;
+
+                        // Add or update User Location Marker
+                        if (userMarker) map.removeLayer(userMarker);
+
+                        const userIcon = L.divIcon({
+                            className: 'custom-truck-marker user-marker',
+                            html: '<i class="fa-solid fa-user"></i>',
+                            iconSize: [44, 44],
+                            iconAnchor: [22, 22]
+                        });
+
+                        userMarker = L.marker([userLat, userLng], { icon: userIcon }).addTo(map);
+                        userMarker.bindPopup('<div style="padding: 10px; font-weight: 600;">You Are Here</div>').openPopup();
+
+                        // Find closest truck using Euclidean distance
+                        let closestTruck = null;
+                        let minDistance = Infinity;
+
+                        foodTrucks.forEach(truck => {
+                            const dist = Math.hypot(truck.lat - userLat, truck.lng - userLng);
+                            if (dist < minDistance) {
+                                minDistance = dist;
+                                closestTruck = truck;
+                            }
+                        });
+
+                        findNearMeBtn.disabled = false;
+                        findNearMeBtn.innerHTML = '<i class="fa-solid fa-location-crosshairs"></i> Find Near Me';
+
+                        if (closestTruck) {
+                            showGeoStatus(`Found nearest spot: <strong>${closestTruck.name}</strong> at ${closestTruck.address}!`, 'success');
+                            selectTruck(closestTruck);
+                        }
+                    },
+                    (error) => {
+                        findNearMeBtn.disabled = false;
+                        findNearMeBtn.innerHTML = '<i class="fa-solid fa-location-crosshairs"></i> Find Near Me';
+                        let msg = 'Unable to retrieve your location.';
+                        if (error.code === error.PERMISSION_DENIED) msg = 'Location permission denied. Showing default food truck locations.';
+                        showGeoStatus(msg, 'error');
+                    },
+                    { timeout: 8000 }
+                );
+            });
+
+            function showGeoStatus(message, type) {
+                geoStatus.className = `geo-status-banner ${type}`;
+                geoStatus.innerHTML = message;
+                setTimeout(() => {
+                    geoStatus.style.display = 'none';
+                }, 6000);
+            }
+
+            // Initial Render
+            renderTrucks(foodTrucks);
+        });
+    </script>
 </body>
 
 </html>

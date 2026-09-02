@@ -136,7 +136,7 @@
                 <div
                     style="animation: slideUp 1s ease-out 0.3s both; display: flex; flex-direction: column; align-items: flex-start; text-align: left;">
                     <div
-                        style="display: inline-block; background: var(--primary); color: #FFF; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 20px; align-self: center;">
+                        style="display: inline-block; background: var(--primary); color: #FFF; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 20px; align-self: flex-start;">
                         🍔 Premium Mobile Eats</div>
                     <h1
                         style="font-size: 4rem; font-family: var(--font-heading); color: var(--text-dark); line-height: 1.2; margin-bottom: 20px;">
@@ -145,7 +145,7 @@
                         style="font-size: 1.2rem; color: var(--text-light); margin-bottom: 28px; line-height: 1.6; max-width: 600px;">
                         Savor our popular street food classics and fresh ingredients seared to perfection. Catch our
                         truck daily or book us for your next corporate event.</p>
-                    <div class="hero-btns-home2" style="display: flex; gap: 16px; flex-wrap: wrap; align-self: center; justify-content: center;">
+                    <div class="hero-btns-home2">
                         <a href="menu.html" class="btn btn-primary" style="padding: 14px 28px;">See Full Menu</a>
                         <a href="catering.html" class="btn btn-outline" style="padding: 14px 28px;">Book Catering</a>
                     </div>
@@ -171,9 +171,25 @@
         </div>
 
         <style>
-            [dir="rtl"] .hero-btns-home2 {
-                align-self: center;
+            .hero-btns-home2 {
+                display: flex;
+                gap: 16px;
+                align-self: flex-start;
+                justify-content: flex-start;
+                width: 100%;
+                max-width: 550px;
+            }
+
+            .hero-btns-home2 .btn {
+                flex: 1;
+                min-width: 0;
+                text-align: center;
                 justify-content: center;
+            }
+
+            [dir="rtl"] .hero-btns-home2 {
+                align-self: flex-start;
+                justify-content: flex-start;
             }
 
             .home2-hero-section {
@@ -221,17 +237,29 @@
                     font-size: 2.5rem !important;
                 }
 
-                .home2-hero-section>div>div>div:first-child div[style*="display: flex"] {
-                    flex-direction: column;
-                    align-items: stretch;
-                    width: 100%;
+                .hero-btns-home2 {
+                    flex-direction: column !important;
+                    align-items: stretch !important;
+                    width: 100% !important;
                     gap: 12px !important;
                 }
 
-                .home2-hero-section>div>div>div:first-child div[style*="display: flex"] a {
-                    width: 100%;
-                    text-align: center;
-                    box-sizing: border-box;
+                .hero-btns-home2 .btn {
+                    width: 100% !important;
+                    min-width: auto !important;
+                    text-align: center !important;
+                    box-sizing: border-box !important;
+                }
+
+                .rewards-btn-container {
+                    flex-direction: column !important;
+                    align-items: stretch !important;
+                    width: 100% !important;
+                }
+
+                .rewards-btn-container .btn {
+                    width: 100% !important;
+                    text-align: center !important;
                 }
 
                 .home2-hero-section>div>div>div:last-child {
@@ -240,6 +268,35 @@
 
                 .home2-hero-img {
                     height: 320px !important;
+                }
+            }
+
+            @media (max-width: 480px) {
+                .home2-hero-section {
+                    padding-top: 90px !important;
+                    padding-bottom: 30px !important;
+                }
+                .home2-hero-section > div > div > div:first-child h1 {
+                    font-size: 1.85rem !important;
+                    line-height: 1.25 !important;
+                    word-wrap: break-word !important;
+                    word-break: break-word !important;
+                    overflow-wrap: break-word !important;
+                }
+                .home2-hero-section > div > div > div:first-child p {
+                    font-size: 0.95rem !important;
+                }
+                .home2-hero-img {
+                    height: 260px !important;
+                }
+            }
+
+            @media (max-width: 360px) {
+                .home2-hero-section > div > div > div:first-child h1 {
+                    font-size: 1.65rem !important;
+                }
+                .container {
+                    padding: 0 16px !important;
                 }
             }
         </style>
@@ -261,6 +318,9 @@
                         $12.99</p>
                     <p style="text-align: center; color: var(--text-light);">Juicy smash beef patty, double cheddar,
                         pickles, onions, and signature burger sauce on toasted brioche.</p>
+                    <button class="btn btn-primary buy-now-btn" style="margin-top: 16px; width: 100%; justify-content: center;" data-item="Classic Smash Burger">
+                        <i class="fa-solid fa-cart-shopping"></i> Buy Now
+                    </button>
                 </div>
                 <div class="card">
                     <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&q=80&w=600"
@@ -272,6 +332,9 @@
                         $11.49</p>
                     <p style="text-align: center; color: var(--text-light);">Three corn tortillas filled with
                         slow-braised pork carnitas, diced onions, cilantro, and fresh green salsa.</p>
+                    <button class="btn btn-primary buy-now-btn" style="margin-top: 16px; width: 100%; justify-content: center;" data-item="Spicy Carnitas Tacos">
+                        <i class="fa-solid fa-cart-shopping"></i> Buy Now
+                    </button>
                 </div>
                 <div class="card">
                     <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=600"
@@ -283,6 +346,9 @@
                         $13.99</p>
                     <p style="text-align: center; color: var(--text-light);">Roasted sweet potato, spiced chickpeas,
                         fresh avocado, quinoa, and tahini dressing on leafy greens.</p>
+                    <button class="btn btn-primary buy-now-btn" style="margin-top: 16px; width: 100%; justify-content: center;" data-item="Wholesome Buddha Bowl">
+                        <i class="fa-solid fa-cart-shopping"></i> Buy Now
+                    </button>
                 </div>
             </div>
         </div>
@@ -417,7 +483,7 @@
                         Sign up for our free loyalty rewards program! Earn 10 points for every dollar spent at our
                         trucks. Redeem accumulated points for free burgers, loaded fries, side sauces, or custom drinks.
                     </p>
-                    <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap; box-sizing: border-box;">
+                    <div class="rewards-btn-container" style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap; box-sizing: border-box;">
                         <a href="register.html" class="btn btn-primary" style="padding: 14px 28px; box-sizing: border-box;">Register Account
                             Now</a>
                         <span style="color: var(--primary); font-weight: 600;"><i class="fa-solid fa-gift"
@@ -435,7 +501,9 @@
                 <div class="footer-col">
                     <h4
                         style="font-family: var(--font-heading); font-size: 1.5rem; color: var(--primary); display: flex; align-items: center; gap: 8px;">
-                        <img src="assets/images/logo.svg" alt="FreshBite" style="height: 36px;">
+                        <a href="index.html" class="logo">
+                            <img src="assets/images/logo.svg" alt="FreshBite" style="height: 36px;">
+                        </a>
                     </h4>
                     <p>Fresh, local, healthy food on wheels. Follow us for live location updates and seasonal menus.</p>
                 </div>
@@ -471,6 +539,32 @@
     </footer>
     <script src="js/rtl-toggle.js"></script>
     <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.addEventListener('click', (e) => {
+                const buyBtn = e.target.closest('.buy-now-btn');
+                if (!buyBtn) return;
+                
+                const itemName = buyBtn.getAttribute('data-item') || 'Item';
+                showBuyToast(`🛒 Added <strong>${itemName}</strong> to your order!`);
+            });
+
+            function showBuyToast(htmlMessage) {
+                let toast = document.getElementById('buy-toast');
+                if (!toast) {
+                    toast = document.createElement('div');
+                    toast.id = 'buy-toast';
+                    toast.style.cssText = 'position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #1B2631; color: #FFF; padding: 12px 24px; border-radius: 30px; border: 1px solid var(--primary); box-shadow: var(--shadow-lg); font-size: 0.95rem; z-index: 9999; display: flex; align-items: center; gap: 8px; transition: opacity 0.3s ease; opacity: 0; pointer-events: none;';
+                    document.body.appendChild(toast);
+                }
+                toast.innerHTML = htmlMessage;
+                toast.style.opacity = '1';
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                }, 3000);
+            }
+        });
+    </script>
 </body>
 
 </html>

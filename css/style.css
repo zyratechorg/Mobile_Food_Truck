@@ -435,7 +435,17 @@ section {
   display: flex;
   gap: 16px;
   justify-content: center;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
   animation: slideUp 1s ease-out 0.9s both;
+}
+
+.hero-btns .btn {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  justify-content: center;
 }
 
 @media (max-width: 576px) {
